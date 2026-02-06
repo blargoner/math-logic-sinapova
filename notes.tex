@@ -1,0 +1,2375 @@
+% John Peloquin
+% Math 561 (Mathematical Logic)
+% Section 1
+% Sinapova
+% Rutgers
+% Spring 2024
+% Notes
+\documentclass[letterpaper]{article}
+\usepackage{amsmath,amssymb,amsthm,stackrel,fourier,enumitem}
+\setlist{itemsep=0pt}
+
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\PP}{\mathbb{P}}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\CC}{\mathcal{C}}
+\newcommand{\FF}{\mathcal{F}}
+\newcommand{\HH}{\mathcal{H}}
+\newcommand{\K}{\mathcal{K}}
+\let\LL\L
+\renewcommand{\L}{\mathcal{L}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\NN}{\mathcal{N}}
+\renewcommand{\P}{\mathcal{P}}
+\newcommand{\U}{\mathcal{U}}
+\newcommand{\BSigma}{\boldsymbol{\Sigma}}
+\newcommand{\BPi}{\boldsymbol{\Pi}}
+\newcommand{\BDelta}{\boldsymbol{\Delta}}
+
+\newcommand{\PA}{\mathsf{PA}}
+\newcommand{\ZFC}{\mathsf{ZFC}}
+\newcommand{\ST}{\mathsf{ST}}
+\newcommand{\LO}{\mathsf{LO}}
+\newcommand{\DLO}{\mathsf{DLO}}
+\newcommand{\ACF}{\mathsf{ACF}}
+\newcommand{\IEQ}{\mathsf{IEQ}}
+\newcommand{\RG}{\mathsf{RG}}
+\newcommand{\ord}{\mathsf{ord}}
+\newcommand{\grp}{\mathsf{grp}}
+\newcommand{\fld}{\mathsf{fld}}
+\newcommand{\grh}{\mathsf{grh}}
+\newcommand{\Cofin}{\mathsf{Cofin}}
+\newcommand{\Ord}{\mathsf{Ord}}
+\newcommand{\Tot}{\mathsf{Tot}}
+\newcommand{\Fin}{\mathsf{Fin}}
+\newcommand{\CH}{\mathsf{CH}}
+\newcommand{\GCH}{\mathsf{GCH}}
+\newcommand{\SCH}{\mathsf{SCH}}
+\newcommand{\TP}{\mathsf{TP}}
+
+\newcommand{\lequ}{\equiv}
+\newcommand{\limp}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\bigland}{\bigwedge}
+\newcommand{\mplies}{\models}
+\newcommand{\proves}{\vdash}
+\newcommand{\substruc}{\subseteq}
+\newcommand{\substrucel}{\preccurlyeq}
+\newcommand{\iso}{\cong}
+\newcommand{\pequiv}{\sim}
+\newcommand{\uequiv}{\sim}
+\newcommand{\divides}{\mid}
+\newcommand{\ndivides}{\nmid}
+\newcommand{\pto}{\rightharpoonup}
+\newcommand{\defined}{\downarrow}
+\newcommand{\undefined}{\uparrow}
+\newcommand{\from}{\leftarrow}
+\newcommand{\subseqeq}{\sqsubseteq}
+
+\newcommand{\union}{\cup}
+\newcommand{\bigunion}{\bigcup}
+\newcommand{\sect}{\cap}
+\newcommand{\bigsect}{\bigcap}
+\newcommand{\mult}{\cdot}
+\newcommand{\minus}{\stackbin{.}{-}}
+\newcommand{\diag}{\mathop{\bigtriangleup}}
+
+\DeclareMathOperator{\free}{free}
+\DeclareMathOperator{\Th}{Th}
+\DeclareMathOperator{\Con}{Con}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\Ult}{Ult}
+\DeclareMathOperator{\pred}{pred}
+\DeclareMathOperator{\sig}{sig}
+\DeclareMathOperator{\len}{len}
+\DeclareMathOperator{\least}{\mu}
+\DeclareMathOperator{\Seq}{Seq}
+\DeclareMathOperator{\Term}{Term}
+\DeclareMathOperator{\Form}{Form}
+\DeclareMathOperator{\Prov}{Prov}
+\DeclareMathOperator{\cf}{cf}
+\DeclareMathOperator{\crit}{crit}
+\DeclareMathOperator{\Add}{Add}
+\DeclareMathOperator{\Col}{Col}
+
+\newcommand{\ext}{\overline}
+\newcommand{\reduct}{\overline}
+
+\newcommand{\card}[1]{|#1|}
+\newcommand{\ac}[1]{#1^{\mathrm{alg}}}
+\newcommand{\seq}[1]{\langle #1\rangle}
+\newcommand{\gnum}[1]{\ulcorner #1\urcorner}
+
+\newenvironment{lecture}[1]{\goodbreak\begin{flushright}\textsc{#1}\end{flushright}}{}
+
+\theoremstyle{plain}
+\newtheorem*{thm}{Theorem}
+\newtheorem*{thm:completeness}{G\"odel Completeness Theorem}
+\newtheorem*{thm:incompleteness1}{G\"odel First Incompleteness Theorem}
+\newtheorem*{thm:incompleteness2}{G\"odel Second Incompleteness Theorem}
+\newtheorem*{thm:soundness}{Soundness Theorem}
+\newtheorem*{thm:compactness}{Compactness Theorem}
+\newtheorem*{thm:uplosko}{Upward L\"owenheim-Skolem Theorem}
+\newtheorem*{thm:downlosko}{Downward L\"owenheim-Skolem Theorem}
+\newtheorem*{thm:losvaught}{\LL o\'s-Vaught Test}
+\newtheorem*{thm:los}{\LL o\'s Theorem}
+\newtheorem*{thm:ax}{Ax-Grothendieck Theorem}
+\newtheorem*{thm:categoricity}{Morley Categoricity Theorem}
+\newtheorem*{thm:sigma1}{\(\Sigma_1\)-Completeness Theorem}
+\newtheorem*{thm:tarski}{Tarski Theorem}
+\newtheorem*{thm:universal}{Universal Machine Theorem}
+\newtheorem*{thm:parameter}{Parameter Theorem}
+\newtheorem*{thm:rice}{Rice Theorem}
+\newtheorem*{thm:recursion}{Kleene Recursion Theorem}
+
+\newtheorem*{prop}{Proposition}
+\newtheorem*{lem}{Lemma}
+\newtheorem*{lem:coincidence}{Coincidence Lemma}
+\newtheorem*{lem:diagonal}{Diagonal Lemma}
+\newtheorem*{cor}{Corollary}
+
+\newtheorem*{hyp:ch}{Continuum Hypothesis (\(\CH\))}
+\newtheorem*{hyp:gch}{Generalized Continuum Hypothesis (\(\GCH\))}
+\newtheorem*{hyp:sch}{Singular Cardinal Hypothesis (\(\SCH\))}
+
+\theoremstyle{definition}
+\newtheorem*{quest}{Question}
+\newtheorem*{defn}{Definition}
+\newtheorem*{example}{Example}
+\newtheorem*{exercise}{Exercise}
+\newtheorem*{warn}{Warning}
+
+\theoremstyle{remark}
+\newtheorem*{rmk}{Remark}
+
+\title{Mathematical Logic}
+\author{Dima Sinapova\\Math~561\\Rutgers University\\Notes by John Peloquin}
+\date{Spring~2024\footnote{Notes version: June~11, 2024. Report any errata to \texttt{john.peloquin@nyu.edu}.}}
+
+\begin{document}
+\maketitle
+\begin{lecture}{January~17, 2024}
+We begin with an overview of what we will cover in the course. We plan to study the relationships between the following concepts:
+\begin{itemize}
+\item Truth
+\item Proof
+\item Implication
+\end{itemize}
+In particular, we will cover the following important theorems:
+\begin{thm:completeness}[informal]
+``All logical implications are provable.''
+\end{thm:completeness}
+
+\begin{thm:incompleteness1}[informal]
+``Not all truths are provable.''
+\end{thm:incompleteness1}
+
+\noindent To state these theorems slightly more precisely, we introduce some definitions.
+\begin{defn}[informal]
+Let \(\Gamma\)~be a set of statements and \(\varphi\) a statement. We write \(\Gamma\mplies\varphi\) to mean that \(\varphi\)~is true whenever the statements in~\(\Gamma\) are true.
+\end{defn}
+
+\begin{example}
+Let \(\Gamma_{\grp}\) be the axioms for a group. Then
+\[\Gamma_{\grp}\mplies\text{``Inverses are unique''}\]
+but
+\[\Gamma_{\grp}\not\mplies\text{``Commutativity''}\]
+\end{example}
+
+\begin{defn}[informal]
+We write
+\(\Gamma\proves\varphi\)
+to mean that there is a (finite!) proof of~\(\varphi\) from~\(\Gamma\).
+\end{defn}
+
+\noindent The completeness theorem becomes
+\begin{thm:completeness}
+\(\Gamma\mplies\varphi\implies\Gamma\proves\varphi\).
+\end{thm:completeness}
+\noindent How can we prove this theorem? One way is by contrapositive: if \(\Gamma\not\proves\varphi\), construct a model of~\(\Gamma\) where \(\varphi\)~is false.
+
+We state the incompleteness theorem more precisely for arithmetic. We first distinguish between the axioms~\(\PA\) of Peano arithmetic and the standard model \(\A=(\N,{+},{\mult},{<},0,1)\) of arithmetic. A natural question is:
+\begin{quest}
+Is every statement that is true in~\(\A\) provable in~\(\PA\)?
+\end{quest}
+\noindent The incompleteness theorem answers this question in the negative, assuming \(\PA\)~is consistent (does not prove a contradiction):
+\begin{thm:incompleteness1}
+There is~\(\varphi\) true in~\(\A\) for which \(\PA\not\proves\varphi\).
+\end{thm:incompleteness1}
+\noindent The theorem also holds for any extension of~\(\PA\) which is consistent and recursive (can be implemented on a computer).
+
+More is true:
+\begin{thm:incompleteness2}
+\(\PA\not\proves\Con(\PA)\).
+\end{thm:incompleteness2}
+\noindent Here \(\Con(\PA)\)~is a statement in the language of arithmetic saying `` \(\PA\)~is consistent''. This one also holds for any (consistent recursive) extension of~\(\PA\).
+
+How can we find a statement like~\(\varphi\) in the first incompleteness theorem? We can talk about proofs within arithmetic by ``coding'' proofs as natural numbers (using prime factorization, for example). Then we can construct a statement
+\[\varphi=\text{``\(\PA\)~does not prove me''}\]
+The coding must be recursive so that it can be represented in arithmetic.
+
+In this course we will introduce recursion theory (computability theory) to study what types of operations, like coding, can be implemented on a computer. We will also introduce model theory. The incompleteness theorems showcase a beautiful interplay between recursion theory and model theory.
+
+This concludes the overview. We now dive into the details of languages, models, etc. to begin approaching the completeness theorem.
+\begin{defn}
+A mathematical \emph{language}~\(\L\) contains
+\begin{itemize}
+\item \emph{Logical symbols:} \(\lequ,\lnot,\land,\lor,\limp,\exists,\forall,),(\)
+\item \emph{Variable symbols:} \(v_0,v_1,\ldots\) (often written \(x,y,\ldots\))
+\item \emph{Non-logical symbols:} constant, function, and relation symbols
+\end{itemize}
+In the following we use~\(\L\) to denote just the set of non-logical symbols.
+\end{defn}
+
+\begin{example}\
+\begin{itemize}
+\item \(\L_{\PA}=\{+,\mult,<,0,1\}\) or \(\{+,\mult,<,S,0,1\}\) of arithmetic
+\item \(\L_{\ST}=\{\in\}\) of sets
+\item \(\L_{\ord}=\{<\}\) of orderings
+\item \(\L_{\grp}=\{\mult,e\}\) or \(\{\mult,e,{}^{-1}\}\) of groups
+\end{itemize}
+\end{example}
+
+\begin{defn}
+For a language~\(\L\), an \emph{\(\L\)-model} or \emph{\(\L\)-structure} is of the form
+\[\M=(M,\text{interpretations of the symbols in~\(\L\)})\]
+where \(M\)~is a nonempty set called the \emph{universe} of the model, constant symbols are interpreted as elements of~\(M\), function symbols are interpreted as functions on~\(M\), and relation symbols are interpreted as relations on~\(M\).
+\end{defn}
+
+\begin{example}\
+\begin{itemize}
+\item The standard model~\(\A\) of arithmetic above is an \(\L_{\PA}\)-model.
+\item \((\N,<)\), \((\Q,<)\), \((\R,<)\) are \(\L_{\ord}\)-models.
+\item \((\Z,+,0)\), \((\Z,+,1)\), \((\Q,\mult,1)\) are \(\L_{\grp}\)-models.
+\end{itemize}
+\end{example}
+\noindent Note that being an \(\L_{\ord}\)-model does not mean you are an ordering, and being an \(\L_{\grp}\)-model does not mean you are a group! More generally, different things are true in different models for a language~\(\L\).
+
+\begin{defn}
+The set of \emph{\(\L\)-terms} is the smallest set~\(T\) such that
+\begin{itemize}
+\item All variable symbols are in~\(T\)
+\item All constant symbols in~\(\L\) are in~\(T\)
+\item If \(f\)~is an \(n\)-ary function symbol in~\(\L\) and \(t_1,\ldots,t_n\in T\), then \(f(t_1,\ldots,t_n)\in T\)
+\end{itemize}
+\end{defn}
+
+\begin{example}
+\(S(S(1))\)~is an \(\L_{\PA}\)-term.
+\end{example}
+
+\begin{defn}
+An \emph{atomic \(\L\)-formula} has one of the following forms:
+\begin{itemize}
+\item \(t_1\lequ t_2\) where \(t_1,t_2\) are \(\L\)-terms
+\item \(R(t_1,\ldots,t_n)\) where \(R\)~is an \(n\)-ary relation symbol in~\(\L\) and \(t_1,\ldots,t_n\) are \(\L\)-terms
+\end{itemize}
+\end{defn}
+\noindent We sometimes informally write binary relations using infix notation for clarity.
+
+\begin{defn}
+The set of \emph{\(\L\)-formulas} is the smallest set~\(L\) such that
+\begin{itemize}
+\item All atomic \(\L\)-formulas are in~\(L\)
+\item If \(\varphi,\psi\in L\), then so are
+\[\lnot\varphi\quad\varphi\land\psi\quad\varphi\lor\psi\quad\varphi\limp\psi\quad\exists x\,\varphi\quad\forall x\,\varphi\]
+where \(x\) is any variable symbol
+\end{itemize}
+\end{defn}
+\noindent We sometimes informally add parentheses for clarity.
+
+\begin{example}
+\(\forall x\forall y(x<y\limp S(x)<S(y))\) is an \(\L_{\PA}\)-formula.
+\end{example}
+\end{lecture}
+
+\begin{lecture}{January~22, 2024}
+Last time we defined languages, terms, formulas, and models. We now define what it means for a model to satisfy a formula---that is, what it means for a formula to be true in a model.
+
+We do this by recursion on formulas. This works just like ordinary recursion on~\(\N\) where we can define a function~\(F\) on~\(\N\) by defining~\(F(0)\) and defining~\(F(n+1)\) in terms of~\(F(n)\). In general we can give recursive definitions on arbitrary well-founded relations, and the subformula relation is well-founded since formulas are finite. We can also prove facts about formulas by induction, like ordinary induction on~\(\N\).
+
+\begin{defn}
+For an \(\L\)-structure \(\A=(A,\ldots)\), a \emph{(variable) assignment} is a function \(s:\{v_0,v_1,\ldots\}\to A\). For \(a\in A\) we write \(s(x\mapsto a)\) to denote the ``tweaked'' assignment
+\[s(x\mapsto a)(y)=\begin{cases}a&\text{if }y=x\\
+s(y)&\text{otherwise}
+\end{cases}\]
+\end{defn}
+
+\begin{prop}
+There is a unique extension~\(\ext{s}\) of~\(s\) to all \(\L\)-terms satisfying:
+\begin{itemize}
+\item Variables: \(\ext{s}(x)=s(x)\)
+\item Constants: \(\ext{s}(c)=c^{\A}\)
+\item Functions: \(\ext{s}(f(t_1,\ldots,t_n))=f^{\A}(\ext{s}(t_1),\ldots,\ext{s}(t_n))\)
+\end{itemize}
+\end{prop}
+\noindent Keep in mind that \(s\) and~\(\ext{s}\) depend on~\(\A\), which depends on~\(\L\).
+
+\begin{defn}
+For an \(\L\)-formula \(\varphi\), we define the \emph{satisfaction} relation \(\A\models\varphi[s]\) by recursion on~\(\varphi\):
+\begin{itemize}
+\item \(\A\models t_1\lequ t_2[s]\) if \(\ext{s}(t_1)=\ext{s}(t_2)\)
+\item \(\A\models R(t_1,\ldots,t_n)[s]\) if \(R^{\A}(\ext{s}(t_1),\ldots,\ext{s}(t_n))\)
+\item \(\A\models\lnot\psi[s]\) if \(\A\not\models\psi[s]\)
+\item \(\A\models\psi\land\chi[s]\) if \(\A\models\psi[s]\) and \(\A\models\chi[s]\)
+\item \(\A\models\forall x\,\psi[s]\) if for all \(a\in A\), \(\A\models\psi[s(x\mapsto a)]\)
+\end{itemize}
+These cases are sufficient to cover all formulas by De Morgan's laws. For a set~\(\Gamma\) of \(\L\)-formulas, we write \(\A\models\Gamma[s]\) if \(\A\models\varphi[s]\) for all \(\varphi\in\Gamma\).
+\end{defn}
+
+\noindent Informally, this definition says that ``snow is white'' is true if and only if snow is white.
+
+\begin{example}
+In \(\L_{\grp}=\{\mult,e\}\) with \(\A=(\Z,+,0)\) and \(s(v_i)=i+5\) for all \(i\ge 0\),
+\[\A\models v_5\mult v_7\lequ v_{17}[s]\qquad\text{but}\qquad\A\not\models v_5\mult v_7\lequ v_{12}[s]\]
+because the first one says \(10+12=22\) which is true in~\(\Z\), while the second one says \(10+12=17\) which is false in~\(\Z\).
+
+Similarly \(\A\not\models v_i\lequ e[s]\) for all \(i\ge 0\), but \(\A\models\exists x(x\lequ e)[s]\).
+\end{example}
+
+\begin{defn}
+An occurrence of a variable~\(x\) in a formula~\(\varphi\) is \emph{free} if it is not in the scope of a quantifier \(\forall x\) or~\(\exists x\) in~\(\varphi\), otherwise it is \emph{bound}. The variable is \emph{free} in the formula if it has any free occurrence in the formula.
+
+We write \(\varphi(x_1,\ldots,x_n)\) to indicate that the free variables in~\(\varphi\) are among \(x_1,\ldots,x_n\). The formula~\(\varphi\) is a \emph{sentence} if it has no free variables.
+\end{defn}
+
+\begin{example}
+In the formula
+\[(\forall x(x<y))\limp y<x\]
+the first occurrence of~\(x\) is bound while the second occurrence of~\(x\) is free, so \(x\)~is free in the formula. Both occurrences of~\(y\) are free, so \(y\)~is also free in the formula. The formula is not a sentence.
+\end{example}
+
+\begin{lem:coincidence}
+If \(s_1\) and~\(s_2\) are assignments for~\(\A\) which agree on the free variables in~\(\varphi\), then
+\[\A\models\varphi[s_1]\quad\iff\quad\A\models\varphi[s_2]\]
+\end{lem:coincidence}
+\begin{proof}
+By induction on terms and formulas.
+
+For any term~\(t\) whose variables are free in~\(\varphi\), \(\ext{s_1}(t)=\ext{s_2}(t)\), so the the result is true for atomic~\(\varphi\). The boolean connective cases for~\(\varphi\) are trivial. If \(\varphi=\forall x\,\psi\), then since \(\free(\varphi)=\free(\psi)-\{x\}\), we have
+\begin{align*}
+\A\models\varphi[s_1]&\iff\text{for all \(a\in A\), }\A\models\psi[s_1(x\mapsto a)]\\
+	&\iff\text{for all \(a\in A\), }\A\models\psi[s_2(x\mapsto a)]\\
+	&\iff\A\models\varphi[s_2]\qedhere
+\end{align*}
+\end{proof}
+
+\begin{cor}
+If \(\varphi\)~is a sentence, then \(\A\models\varphi[s]\) for some assignment~\(s\) if and only if \(\A\models\varphi[s]\) for all assignments~\(s\).
+\end{cor}
+\noindent This corollary allows us to just write \(\A\models\varphi\) for a sentence~\(\varphi\), which defines truth of a sentence in model. More generally:
+
+\begin{defn}
+For \(\varphi(x_1,\ldots,x_n)\) and \(a_1,\ldots,a_n\in A\), we write
+\[\A\models\varphi[a_1,\ldots,a_n]\]
+to mean that \(\A\models\varphi[s]\) for some (or equivalently any, by coincidence) assignment~\(s\) with \(s(x_i)=a_i\) for all \(1\le i\le n\).
+\end{defn}
+
+\begin{example}
+In \(\L_{\ord}=\{<\}\), the sentence
+\[\varphi=\forall x\forall y(x\not\lequ y\limp(x<y\lor y<x))\]
+expresses comparability, so
+\[(\Z,<)\models\varphi\qquad\text{but}\qquad(P(\Z),\subset)\not\models\varphi\]
+\end{example}
+
+\begin{example}
+In \(\L_{\grp}=\{\mult,e\}\), the sentence
+\[\psi=\forall x\exists y(x\mult y\lequ e)\]
+expresses existence of right inverses, so
+\[(\Z,+,0)\models\psi\qquad\text{but}\qquad(\Q,\mult,1)\not\models\psi\]
+\end{example}
+
+\begin{defn}
+An \emph{\(\L\)-theory} is a set of \(\L\)-sentences.
+\end{defn}
+
+\begin{example}
+For an \(\L\)-structure \(\A\),
+\[\Th(\A)=\{\,\varphi\mid\A\models\varphi\,\}\]
+is called the \emph{(full) theory of~\(\A\)}.
+\end{example}
+
+\begin{example}
+In \(\L_{\grp}=\{\mult,e\}\), the axioms~\(\Gamma_{\grp}\) for a group form a theory, as do the axioms for an abelian group. If we define
+\[\varphi_n(x)=x\lequ e\lor\!\!\!\underbrace{x\cdots x}_{n\text{ factors}}\not\lequ e\qquad(n\ge 2)\]
+and adjoin the sentences \(\forall x\,\varphi_n(x)\), we get the theory of torsion-free abelian groups.
+\end{example}
+\end{lecture}
+
+\begin{lecture}{January~24, 2024}
+Last time we defined the satisfaction relation between models and formulas, and saw that we only need to worry about the assignment of \emph{free} variables in a formula. In particular we saw what it means for a model to satisfy a sentence. We also looked at a few simple examples of theories. We now look at a few more.
+
+\begin{quest}
+Can we define the theory of infinite sets (in the language \(\L=\varnothing\))?
+\end{quest}
+\noindent Yes! For each \(n\ge 2\), consider the sentence
+\[\lambda_n=\exists x_1\cdots\exists x_n\bigland_{1\le i<j\le n}x_i\not\lequ x_j\]
+and define \(T_{\infty}=\{\,\lambda_n\mid n\ge 2\,\}\). Then \(\A\models T_{\infty}\) if and only if \(\A\)~is infinite. Similarly using the \(\lambda_n\)'s we can define the theories for sets of size \(\ge n\), \(\le n\), and \(=n\).
+
+\begin{quest}
+Can we define the theory of finite sets?
+\end{quest}
+\noindent It turns out that the answer is no! This will follow from the compactness theorem later, which is itself a consequence of the completeness theorem. The same is true for other theories like that of torsion groups, etc.
+
+\begin{defn}
+A class~\(\K\) of \(\L\)-structures is \emph{axiomatizable}, or an \emph{elementary class}, if there is an \(\L\)-theory \(T\) such that for all \(\L\)-structures \(\A\),
+\[\A\models T\quad\iff\quad\A\in\K\]
+If \(T\)~is [in]finite, then \(\K\)~is \emph{[in]finitely axiomatized} by~\(T\).
+\end{defn}
+
+\begin{example}
+We just saw that the collection of infinite sets is axiomatizable.
+\end{example}
+
+\begin{example}
+For \(\L_{\ord}=\{<\}\), let \(\LO\)~be the theory of linear orderings and \(\DLO\)~be the theory of dense linear orderings without endpoints, that is
+\[\DLO=\LO\union\bigl\{\,\forall x\forall y(x<y\limp\exists z(x<z\land z<y)), \forall x\exists y(x<y), \forall x\exists y(y<x)\,\bigr\}\]
+Then \((\Z,<)\not\models\DLO\), but \((\Q,<)\models\DLO\) and \((\R,<)\models\DLO\).
+\end{example}
+
+\noindent We now define important relationships between structures.
+
+\begin{defn}
+Let \(\A=(A,\ldots)\) and \(\B=(B,\ldots)\) be \(\L\)-structures. We say that \(\A\)~is a \emph{substructure} of~\(\B\) or \(\B\)~is an \emph{extension} of~\(\A\), sometimes written \(\A\substruc\B\), if \(A\subseteq B\) and the interpretations of~\(\L\) in~\(\A\) are the restrictions of those in~\(\B\).
+\end{defn}
+
+\begin{example}
+\((\Z,<)\substruc(\Q,<)\).
+\end{example}
+
+\begin{defn}
+Let \(\A\) and~\(\B\) be \(\L\)-structures. A map \(j:A\to B\) is an \emph{\(\L\)-embedding} if it is injective and it preserves interpretations of~\(\L\).
+\end{defn}
+
+\begin{rmk}
+\(\A\substruc\B\) if and only if the inclusion map \(j:A\to B\) is an embedding.
+\end{rmk}
+
+\begin{defn}
+Let \(\A\) and~\(\B\) be \(\L\)-structures. We say that \(\A\)~is \emph{elementarily equivalent} to~\(\B\), written \(\A\equiv\B\), if \(\A\) and~\(\B\) satisfy the same \(\L\)-sentences:
+\[\A\models\varphi\quad\iff\quad\B\models\varphi\]
+\end{defn}
+
+\begin{rmk}
+\(\A\equiv\B\) if and only if \(\A\models\Th(\B)\), or equivalently \(\B\models\Th(\A)\).
+\end{rmk}
+
+\begin{example}
+\((\Z,<)\not\equiv(\Q,<)\), by the above.
+\end{example}
+
+\begin{lem}
+If \(\A\)~is a substructure of~\(\B\), then for any quantifier-free formula \(\varphi(x_1,\ldots,x_n)\) and \(a_1,\ldots,a_n\in A\),
+\[\A\models\varphi[a_1,\ldots,a_n]\quad\iff\quad\B\models\varphi[a_1,\ldots,a_n]\]
+\end{lem}
+\begin{proof}
+By induction on quantifier-free formulas.
+\end{proof}
+
+\begin{defn}
+A substructure \(\A\) of~\(\B\) is an \emph{elementary substructure}, written \(\A\substrucel\B\), if for all formulas \(\varphi(x_1,\ldots,x_n)\) and \(a_1,\ldots,a_n\in A\),
+\[\A\models\varphi[a_1,\ldots,a_n]\quad\iff\quad\B\models\varphi[a_1,\ldots,a_n]\]
+\end{defn}
+\noindent This is a stronger condition than elementarily equivalent substructure and means that anything true of any individual elements in~\(\A\) remains true in~\(\B\).
+
+\begin{example}
+\((\Z,<)\not\substrucel(\Q,<)\), by the above.
+\end{example}
+
+\begin{example}
+For \(\L=\{\mult\}\), \((\Q,\mult)\not\substrucel(\R,\mult)\). Consider the formula
+\[\varphi(x)=\exists y(y\mult y\lequ x)\]
+which says that \(x\)~has a square root and notice that \((\Q,\mult)\not\models\varphi[2]\) but \((\R,\mult)\models\varphi[2]\). Actually \((\Q,\mult)\not\equiv(\R,\mult)\) since every real number has a real cube root, but not every rational number has a rational cube root.
+\end{example}
+
+\begin{defn}
+\(\A\)~is \emph{isomorphic} to~\(\B\), written \(\A\iso\B\), if \(\A\)~embeds in~\(\B\) by a bijection \(j:A\to B\) which is called an \emph{isomorphism} and written \(j:\A\iso\B\). An isomorphism from a structure to itself is an \emph{automorphism}.
+\end{defn}
+
+\begin{lem}
+If \(j:\A\iso\B\), then for all formulas \(\varphi(x_1,\ldots,x_n)\) and \(a_1,\ldots,a_n\in A\),
+\[\A\models\varphi[a_1,\ldots,a_n]\quad\iff\quad\B\models\varphi[j(a_1),\ldots,j(a_n)]\]
+\end{lem}
+
+\begin{example}
+For \(\L=\{+\}\), consider the automorphism of \((\Q,+)\) given by \(q\mapsto -q\). The existence of this automorphism shows that there is no \(\L\)-formula \(\varphi(x)\) such that \((\Q,+)\models\varphi[q]\) if and only if \(q>0\).
+\end{example}
+
+\begin{example}
+Let \(\N^+=\{1,2,3,\ldots\}\). Then \((\N^+,<)\substruc(\N,<)\) and clearly \((\N^+,<)\iso(\N,<)\), so also \((\N^+,<)\equiv(\N,<)\), but \((\N^+,<)\not\substrucel(\N,<)\) since \(1\)~has no predecessor in~\((\N^+,<)\) but it does in~\((\N,<)\). This example shows that an elementarily equivalent substructure (even if it is isomorphic to the structure) need not be an elementary substructure.
+\end{example}
+\end{lecture}
+
+\begin{lecture}{January~29, 2024}
+Last time we defined the notion of an elementary class of models and looked at a few examples. We also introduced important relationships between structures. We now look at more examples of elementary classes.
+
+\begin{example}
+Let \(\Gamma_{\fld}\)~be the set of axioms for a field over \(\L_{\fld}=\{+,\mult,0,1\}\). We can define the class of algebraically closed fields by
+\[\ACF=\Gamma_{\fld}\union\bigl\{\,\forall a_0\cdots\forall a_{n-1}\exists x(x^n+\sum_{i=0}^{n-1}a_ix^i\lequ 0)\mid n\ge 1\,\bigr\}\]
+\end{example}
+
+\begin{example}
+Let \(p\)~be a fixed prime number. Then
+\[\ACF_p=\ACF\union\{\,\underbrace{1+\cdots+1}_{p\text{ terms}}\lequ 0\,\}\]
+defines the class of algebraically closed fields of characteristic~\(p\), while
+\[\ACF_0=\ACF\union\{\,\underbrace{1+\cdots+1}_{n\text{ terms}}\not\lequ 0\mid n\ge 1\,\}\]
+defines the class of algebraically closed fields of characteristic zero.
+\end{example}
+
+\noindent We can now formally define important semantic notions:
+\begin{defn}
+An \(\L\)-theory \(T\) is \emph{satisfiable} if there is an \(\L\)-model of~\(T\). A set~\(\Gamma\) of \(\L\)-formulas is \emph{satisfiable} if there is an \(\L\)-model \(\A\) and assignment~\(s\) with \(\A\models\Gamma[s]\).
+\end{defn}
+
+\begin{defn}
+Let \(T\)~be an \(\L\)-theory and \(\varphi\)~an \(\L\)-sentence. Then \(T\mplies\varphi\) if for any \(\L\)-model \(\A\),
+\[\A\models T\quad\implies\quad\A\models\varphi\]
+Let \(\Gamma,\varphi\) be \(\L\)-formulas. Then \(\Gamma\models\varphi\) if for any \(\L\)-model \(\A\) and any assignment~\(s\),
+\[\A\models\Gamma[s]\quad\implies\quad\A\models\varphi[s]\]
+\end{defn}
+
+\begin{example}
+In~\(\L_{\fld}\), define
+\[\psi_p=\underbrace{1+\cdots+1}_{p\text{ terms}}\lequ 0\]
+Then
+\[\ACF\mplies\psi_6\limp\psi_2\land\psi_3\]
+\end{example}
+
+\begin{example}
+If \(T\)~is not satisfiable, then \(T\mplies\varphi\) for all~\(\varphi\).
+\end{example}
+
+\begin{example}
+\(T\mplies\varphi\) for all \(\varphi\in T\).
+\end{example}
+
+\noindent We prove a simple generalization lemma:
+\begin{lem}
+Let \(\varphi(v)\) be a formula with free variable~\(v\) and let \(\varphi(c)\) denote the formula obtained by substituting the constant symbol~\(c\) for the free occurrences of~\(v\) in~\(\varphi\).
+
+Suppose \(c\)~does not occur in the theory~\(T\) or~\(\varphi\). Then
+\[T\mplies\varphi(c)\quad\implies\quad T\mplies\forall v\,\varphi(v)\]
+\end{lem}
+\begin{proof}
+Suppose \(T\mplies\varphi(c)\) and \(\A\models T\). For any \(a\in A\), let \(\A^*\)~be obtained from~\(\A\) by setting \(c^{\A^*}=a\), so
+\begin{align*}
+\A&=(A,c^{\A},\ldots\text{other interpretations}\ldots)\\
+\A^*&=(A,a,\ldots\text{other interpretations}\ldots)
+\end{align*}
+Since \(c\not\in T\), \(\A^*\models T\), so by assumption \(\A^*\models\varphi(c)\), which implies \(\A\models\varphi[a]\) since \(c\not\in\varphi\). Since \(a\)~was arbitrary, this means \(\A\models\forall v\,\varphi(v)\). Since \(\A\)~was arbitrary, this means \(T\mplies\forall v\,\varphi(v)\).
+\end{proof}
+
+\noindent With these semantic definitions and results in place, we now turn our attention to the definition of a formal proof.
+
+\begin{defn}
+Let \(\Gamma,\varphi\) be \(\L\)-formulas. Then \(\Gamma\proves\varphi\) if there is a finite(!) sequence of formulas \(\varphi_0,\ldots,\varphi_n\) with \(\varphi_n=\varphi\) such that for all \(i\le n\), either
+\begin{itemize}
+\item \emph{Axiom:} \(\varphi_i\)~is a logical axiom (to be defined below) or
+\item \emph{Given:} \(\varphi_i\in\Gamma\) or
+\item \emph{Modus ponens:} \(\varphi_i\)~is obtained by modus ponens from previous formulas in the sequence: there are \(j,k<i\) with \(\varphi_j=\varphi_k\limp\varphi_i\).
+\end{itemize}
+The sequence is called a \emph{proof} or \emph{derivation} of~\(\varphi\) from~\(\Gamma\).
+\end{defn}
+
+\begin{defn}
+The \emph{logical axioms}~\(\Lambda\) consist of all universal generalizations of the following formulas:
+\begin{itemize}
+\item All tautologies (verifiable by truth table)
+\item \(\forall x\,\varphi(x)\limp\varphi(t)\) where \(\varphi(t)\)~denotes the result of substituting the term~\(t\) for the free occurrences of~\(x\) in~\(\varphi\), provided that \(t\)~is free for substitution for~\(x\) in~\(\varphi\) (meaning that no variable in~\(t\) becomes captured by a quantifier in~\(\varphi\))
+\item \(\forall x(\varphi\limp\psi)\limp(\forall x\,\varphi\limp\forall x\,\psi)\)
+\item \(\varphi\limp\forall x\,\varphi\) provided that \(x\not\in\free(\varphi)\)
+\item \(x\lequ x\)
+\item \(x\lequ y\limp(\varphi\limp\varphi')\) for \(\varphi\)~atomic and \(\varphi'\) obtained from~\(\varphi\) by substituting \(x\) for~\(y\) in one or more places
+\end{itemize}
+\end{defn}
+
+\noindent We have the following goals for our proof system:
+\begin{itemize}
+\item \emph{Soundness:} \(\Gamma\proves\varphi\implies\Gamma\mplies\varphi\)
+\item \emph{Completeness:} \(\Gamma\mplies\varphi\implies\Gamma\proves\varphi\)
+\end{itemize}
+We will prove soundness and completeness theorems. The completeness theorem says in particular that \(\PA\models\varphi\) implies \(\PA\proves\varphi\). This should \emph{not} be confused with G\"odel's first incompleteness theorem which says
+\[(\N,+,\mult,<,0,1)\models\varphi\quad\not\!\!\!\!\implies\quad\PA\proves\varphi\]
+The completeness theorem here speaks to provability of what is true in \emph{all models} of arithmetic, whereas the incompleteness theorem speaks to provability of what is true in the \emph{standard model} of arithmetic.
+
+We start with the easier theorem:
+\begin{thm:soundness}
+\(\Gamma\proves\varphi\implies\Gamma\mplies\varphi\)
+\end{thm:soundness}
+\begin{proof}
+Suppose \(\Gamma\proves\varphi\) and \(\A\models\Gamma[s]\). We need to show that \(\A\models\varphi[s]\). We do this by induction on the length of a proof \(\varphi_0,\ldots,\varphi_n=\varphi\) of~\(\varphi\) from~\(\Gamma\). Specifically we show \(\A\models\varphi_i[s]\) for all \(i\le n\) by induction on~\(i\), using cases:
+\begin{itemize}
+\item \emph{Axioms:} If \(\varphi_i\in\Lambda\), then \(\A\models\varphi_i[s]\) by the lemma below.
+\item \emph{Givens:} If \(\varphi\in\Gamma\), then \(\A\models\varphi_i[s]\) since \(\A\models\Gamma[s]\) by assumption.
+\item \emph{Modus ponens:} If there are \(j,k<i\) with \(\varphi_j=\varphi_k\limp\varphi_i\), then by the induction hypothesis \(\A\models\varphi_k[s]\) and \(\A\models(\varphi_k\limp\varphi_i)[s]\), so \(\A\models\varphi_i[s]\) by definition of satisfaction.\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{defn}
+An \(\L\)-formula is \emph{valid} if it is true in every \(\L\)-model under every variable assignment.
+\end{defn}
+
+\begin{lem}
+The logical axioms are valid.
+\end{lem}
+\begin{proof}
+We only illustrate the proof for the axiom
+\[\tau=\forall x(\varphi\limp\psi)\limp(\forall x\,\varphi\limp\forall x\,\psi)\]
+To show \(\A\models\tau[s]\), suppose \(\A\models\forall x(\varphi\limp\psi)[s]\) and \(\A\models\forall x\,\varphi[s]\). Then for any \(a\in A\), we know \(\A\models\varphi[s(x\mapsto a)]\) and \(\A\models(\varphi\limp\psi)[s(x\mapsto a)]\), so \(\A\models\psi[s(x\mapsto a)]\). Since \(a\)~was arbitrary, \(\A\models\forall x\,\psi[s]\).
+\end{proof}
+
+\begin{quest}
+Is
+\[(\forall x\,\varphi\limp\forall x\,\psi)\limp\forall x(\varphi\limp\psi)\]
+a logical axiom?
+\end{quest}
+\noindent No! For \(\L=\{<\}\) consider
+\[(\N,<)\models\forall x(0<x)\limp\forall x(x<x)\qquad\text{but}\qquad(\N,<)\not\models\forall x(0<x\limp x<x)\]
+where \(0\)~is defined by \(\zeta(x)=\lnot\exists y(y<x)\).
+\end{lecture}
+
+\begin{lecture}{January~31, 2024}
+Last time we defined the notion of a formal proof (deduction), including the concept of a logical axiom. We also proved the soundness theorem, which relies on the fact that logical axioms are valid. We now look at soundness in a different light.
+% NOTE: omitting additional details of the proof that logical axioms are valid
+\begin{defn}
+A set~\(\Gamma\) of \(\L\)-formulas is \emph{consistent} if there is no \(\L\)-formula \(\varphi\) such that \(\Gamma\proves\varphi\) and \(\Gamma\proves\lnot\varphi\).
+\end{defn}
+
+\begin{thm:soundness}[equivalent]
+If \(\Gamma\)~is satisfiable, then \(\Gamma\)~is consistent.
+\end{thm:soundness}
+\noindent To see the equivalence, note that if \(\Gamma\)~is inconsistent then there is a formula~\(\varphi\) such that \(\Gamma\proves\varphi\) and \(\Gamma\proves\lnot\varphi\), so by soundness \(\Gamma\mplies\varphi\) and \(\Gamma\mplies\lnot\varphi\). Since there is no model of both \(\varphi\) and~\(\lnot\varphi\) (truth is consistent!), it follows that \(\Gamma\)~is unsatisfiable. Conversely if satisfiability implies consistency and \(\Gamma\proves\varphi\), then there can be no model of \(\Gamma\union\{\lnot\varphi\}\), so every model of \(\Gamma\)~must be a model of~\(\varphi\) and \(\Gamma\mplies\varphi\).
+
+We prove some useful facts:
+\begin{lem}\
+\begin{enumerate}
+\item[(a)] If \(\Gamma\union\{\varphi\}\proves\psi\), then \(\Gamma\proves\varphi\limp\psi\).
+\item[(b)] If \(\Gamma\union\{\varphi\}\proves\psi\) and \(\Gamma\union\{\lnot\varphi\}\proves\psi\), then \(\Gamma\proves\psi\).
+\item[(c)] If \(\Gamma\not\proves\varphi\), then \(\Gamma\union\{\lnot\varphi\}\) is consistent.
+\item[(d)] If \(\Gamma\)~is consistent, then \(\Gamma\union\{\varphi\}\) is consistent or \(\Gamma\union\{\lnot\varphi\}\) is consistent.
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For~(a), by induction on the length of a derivation \(\psi_0,\ldots,\psi_n=\psi\) it can be shown that \(\Gamma\proves\varphi\limp\psi_n\).
+
+For~(b), it follows from~(a) that \(\Gamma\proves\varphi\limp\psi\) and \(\Gamma\proves\lnot\varphi\limp\psi\). But
+\[(\varphi\limp\psi)\limp((\lnot\varphi\limp\psi)\limp\psi)\]
+is a logical axiom (tautology), so \(\Gamma\proves\psi\) by modus ponens.
+
+For~(c), suppose \(\Gamma\union\{\lnot\varphi\}\)~is inconsistent, so there is~\(\psi\) with
+\[\Gamma\union\{\lnot\varphi\}\proves\psi\land\lnot\psi\]
+It follows from~(a) that
+\[\Gamma\proves\lnot\varphi\limp\psi\land\lnot\psi\]
+But
+\[(\lnot\varphi\limp\psi\land\lnot\psi)\limp\varphi\]
+is a logical axiom (tautology), so \(\Gamma\proves\varphi\) by modus ponens.
+
+For~(d), if \(\Gamma\union\{\varphi\}\) and \(\Gamma\union\{\lnot\varphi\}\) are both inconsistent, then \(\Gamma\)~is also by~(b).
+\end{proof}
+
+\noindent The following are generalization theorems:
+
+\begin{thm}
+If \(\Gamma\proves\varphi\) and \(x\not\in\Gamma\), then \(\Gamma\proves\forall x\,\varphi\).
+\end{thm}
+\begin{proof}
+Let \(\varphi_0,\ldots,\varphi_n=\varphi\) be a witnessing derivation for \(\Gamma\proves\varphi\). We show \(\Gamma\proves\forall x\,\varphi_i\) by induction on \(i\le n\), considering cases:
+\begin{itemize}
+\item If \(\varphi_i\in\Lambda\), then \(\forall x\,\varphi_i\in\Lambda\) so \(\Gamma\proves\forall x\,\varphi_i\).
+\item If \(\varphi_i\in\Gamma\), then \(x\not\in\free(\varphi_i)\) by assumption, so \(\varphi_i\limp\forall x\,\varphi_i\in\Lambda\) and \(\Gamma\proves\forall x\,\varphi_i\).
+\item If there are \(j,k<i\) with \(\varphi_j=\varphi_k\limp\varphi_i\), then by the induction hypothesis
+\[\Gamma\proves\forall x\,\varphi_k\qquad\text{and}\qquad\Gamma\proves\forall x(\varphi_k\limp\varphi_i)\]
+Now
+\[\forall x(\varphi_k\limp\varphi_i)\limp(\forall x\,\varphi_k\limp\forall x\,\varphi_i)\]
+is a logical axiom in~\(\Lambda\), so \(\Gamma\proves\forall x\,\varphi_i\).\qedhere
+\end{itemize}
+\end{proof}
+
+\begin{thm}
+If \(c\)~is a constant symbol with \(c\not\in\Gamma\) and \(\Gamma\proves\varphi(c)\), then \(\Gamma\proves\forall x\,\varphi(x)\).\qed
+\end{thm}
+
+\noindent As with soundness, we can also look at completeness in a new light.
+\begin{thm:completeness}[equivalent]
+If \(\Gamma\)~is consistent, then \(\Gamma\)~is satisfiable.
+\end{thm:completeness}
+\noindent To see the equivalence, suppose consistency implies satisfiability. If \(\Gamma\not\proves\varphi\), then by the above lemma \(\Gamma\union\{\lnot\varphi\}\) is consistent and hence satisfiable, so \(\Gamma\not\mplies\varphi\); in other words, \(\Gamma\mplies\varphi\) implies \(\Gamma\proves\varphi\). Conversely if \(\Gamma\)~is unsatisfiable, then for any \(\varphi\) we have \(\Gamma\mplies\varphi\) and \(\Gamma\mplies\lnot\varphi\). By completeness \(\Gamma\proves\varphi\) and \(\Gamma\proves\lnot\varphi\), so \(\Gamma\)~is inconsistent.
+
+This leads us to a proof of the completeness theorem. For consistent~\(\Gamma\), we build a model of~\(\Gamma\) out of terms. We first make some simplifying assumptions---namely that \(\L\) is countable and that \(\Gamma\)~consists of sentences---and later handle the general case. In the proof we extend~\(\Gamma\) to a maximally consistent and complete set in order to construct a model.
+\end{lecture}
+
+\begin{lecture}{February~5, 2024}
+Before diving into the details of the proof of the completeness theorem, we first look at a very important corollary.
+\begin{defn}
+A set~\(\Gamma\) of \(\L\)-formulas is \emph{finitely satisfiable} if every finite subset \(\Delta\subseteq\Gamma\) is satisfiable.
+\end{defn}
+
+\begin{thm:compactness}
+If \(\Gamma\)~is finitely satisfiable, then \(\Gamma\)~is satisfiable.
+\end{thm:compactness}
+\begin{proof}
+If \(\Gamma\)~is unsatisfiable, then \(\Gamma\)~is inconsistent by completeness. Since proofs are finite, there a finite \(\Delta\subseteq\Gamma\) inconsistent and hence unsatisfiable by soundness, so \(\Gamma\)~is not finitely satisfiable.
+\end{proof}
+
+\begin{example}
+Recall that if
+\[\lambda_n=\exists x_1\cdots\exists x_n\bigland_{1\le i<j\le n}x_i\not\lequ x_j\]
+and \(T_{\infty}=\{\,\lambda_n\mid n\ge 2\,\}\), then we can axiomatize the class of infinite linear orders in~\(\L_{\ord}\) by \(\LO\union T_{\infty}\).
+
+Suppose \(T\supseteq\LO\) axiomatizes the class of finite linear orders. Then \(T\union T_{\infty}\) is finitely satisfiable: if \(\Delta\subseteq T\union T_{\infty}\) is finite and \(n\)~is largest with \(\lambda_n\in\Delta\) (or \(n=1\) if \(\Delta\sect T_{\infty}=\varnothing\)), then \(\Delta\)~is modeled by any linear order with at least \(n\)~elements. So \(T\union T_{\infty}\)~is satisfiable by compactness. But a model of~\(T\union T_{\infty}\) must be both finite and infinite---a contradiction. So the class of finite linear orders is not axiomatizable.
+\end{example}
+
+\begin{example}
+In the language \(\L_{\PA}\union\{c\}\) where \(c\)~is a new constant symbol, consider
+\[T=\PA\union\{\,S^n(0)<c\mid n\ge 0\,\}\]
+Then \(T\)~is finitely satisfiable by the standard model of arithmetic with appropriate interpretation of~\(c\), so \(T\)~is satisfiable by compactness. Any model of~\(T\) is called a \emph{non-standard model} of arithmetic and contains infinitely large numbers.
+\end{example}
+
+\noindent We now proceed to the proof of the completeness theorem. To start, we assume that \(\L\)~is countable and \(\Gamma\)~is a consistent set of \(\L\)-sentences. We extend \(\Gamma\)~to be maximally consistent with witnesses.
+
+\begin{defn}
+An \(\L\)-theory \(T\) is \emph{maximal} if for every \(\L\)-sentence \(\varphi\), \(\varphi\in T\) or \(\lnot\varphi\in T\).
+\end{defn}
+
+\begin{defn}
+An \(\L\)-theory \(T\) has \emph{(Henkin) witnesses} if for every \(\L\)-formula \(\varphi(x)\), there is a constant \(c\in\L\) such that
+\[\exists x\,\varphi(x)\limp\varphi(c)\]
+is in~\(T\).
+\end{defn}
+
+\begin{lem}
+There is a language \(\L'\supseteq\L\) and a consistent set \(\Gamma'\supseteq\Gamma\) of \(\L'\)-sentences which has witnesses.
+\end{lem}
+\begin{proof}
+We proceed one step at a time in countably many steps.
+
+Set \(\L_0=\L\) and \(\Gamma_0=\Gamma\). Given \(\L_n\) and~\(\Gamma_n\), enumerate the \(\L_n\)-formulas \(\varphi_k(x)\) for \(k\ge 0\) and define \(\L_{n+1}=\L_n\union\{c^n_k\mid k\ge 0\}\) where \(c^n_k\)~are new constant symbols, and
+\[\Gamma_{n+1}=\Gamma_n\union\{\,\exists x\,\varphi_k(x)\limp\varphi_k(c^n_k)\mid k\ge0\,\}\]
+Finally, set \(\L'=\bigunion_n\L_n\) and \(\Gamma'=\bigunion_n\Gamma_n\). Then \(\Gamma'\supseteq\Gamma\) is a set of \(\L'\)-sentences and has witnesses: if \(\varphi(x)\)~is an \(\L'\)-formula, it is an \(\L_n\)-formula for some~\(n\), so there is a witness \(c\in\L_{n+1}\subseteq\L'\) such that \(\exists x\,\varphi(x)\limp\varphi(c)\) is in \(\Gamma_{n+1}\subseteq\Gamma'\).
+
+We need to show that \(\Gamma'\)~is consistent. We claim that if \(\Delta\)~is any consistent set of sentences and \(c\)~is a constant symbol with \(c\not\in\Delta\), and \(\varphi(x)\)~is a formula with \(c\not\in\varphi\), then \(\Delta\union\{\exists x\,\varphi(x)\limp\varphi(c)\}\) is also consistent. It is enough to prove that if
+\[\Delta\union\{\exists x\,\varphi(x)\limp\varphi(c)\}\proves\psi\tag{1}\]
+where \(c\not\in\psi\), then \(\Delta\proves\psi\).
+
+Suppose (1)~holds. Then \(\Delta\union\{\lnot\exists x\,\varphi(x)\}\proves\psi\) and \(\Delta\union\{\varphi(c)\}\proves\psi\). However since \(c\not\in\psi\), we have \(\Delta\union\{\exists x\,\varphi(x)\}\proves\psi\) by application of the generalization theorem, so it follows that \(\Delta\proves\psi\) by cases.
+\end{proof}
+\end{lecture}
+
+\begin{lecture}{February~7, 2024}
+We continue the proof of completeness.
+
+\begin{lem}
+There is a maximally consistent set \(\Sigma\supseteq\Gamma'\) of \(\L'\)-sentences which (still) has witnesses.
+\end{lem}
+\begin{proof}
+We again proceed one step at a time in countably many steps.
+
+First enumerate the \(\L'\)-sentences~\(\varphi_n\) for \(n\ge 0\). Set \(\Sigma_0=\Gamma'\). Given~\(\Sigma_n\), define
+\[\Sigma_{n+1}=\begin{cases}
+\Sigma_n\union\{\varphi_n\}&\text{if consistent}\\
+\Sigma_n\union\{\lnot\varphi_n\}&\text{otherwise}
+\end{cases}\]
+Finally, set \(\Sigma=\bigunion_n\Sigma_n\). Then \(\Sigma\supseteq\Gamma'\) is clearly maximal, and is also consistent since each \(\Sigma_n\)~is consistent by induction using a lemma above. Also \(\Sigma\)~has witnesses since \(\Gamma'\)~does.
+\end{proof}
+
+\noindent Note since \(\Sigma\)~is maximally consistent,
+\[\Sigma\proves\varphi\quad\iff\quad\varphi\in\Sigma\]
+for every \(\L'\)-sentence \(\varphi\). Indeed if \(\varphi\not\in\Sigma\), then \(\lnot\varphi\in\Sigma\) by maximality, so \(\Sigma\proves\lnot\varphi\) and hence \(\Sigma\not\proves\varphi\) by consistency. The converse is trivial.
+
+We now build a model for~\(\Sigma\) using equivalence classes of constant symbols.
+\begin{defn}
+Let \(\CC\)~denote the set of constant symbols in~\(\L'\). For \(c,c'\in\CC\), we define \(c\pequiv c'\) to mean \(c\lequ c'\in\Sigma\).
+\end{defn}
+
+\noindent It is straightforward to verify that \(\pequiv\)~is an equivalence relation on~\(\CC\), and we omit the details. We write~\([c]\) for the equivalence class of \(c\in\CC\).
+
+We define the \(\L'\)-structure
+\[\A=(\CC/{\pequiv},\ldots)\]
+with the following interpretations:
+\begin{itemize}
+\item \emph{Constants:} \(c^{\A}=[c]\)
+\item \emph{Relations:} \(P^{\A}([c_1],\ldots,[c_n])\iff P(c_1,\ldots,c_n)\in\Sigma\)
+\item \emph{Functions:} \(f^{\A}([c_1],\ldots,[c_n])=[d]\iff f(c_1,\ldots,c_n)=d\in\Sigma\)
+\end{itemize}
+
+\begin{lem}
+These interpretations for~\(\A\) are well-defined.
+\end{lem}
+\begin{proof}
+We sketch the proof for the case of relations. Suppose \(c_1,\ldots,c_n,d_1,\ldots,d_n\in\CC\) and \([c_i]=[d_i]\) for all~\(i\). Then \(c_i\lequ d_i\in\Sigma\) for all~\(i\), so
+\[P(c_1,\ldots,c_n)\liff P(d_1,\ldots,d_n)\in\Sigma\]
+from logical axioms, so
+\[P(c_1,\ldots,c_n)\in\Sigma\quad\iff\quad P(d_1,\ldots,d_n)\in\Sigma\]
+and hence \(P^{\A}([c_1],\ldots,[c_n])\)~is well-defined.
+
+Note in particular for an \(n\)-ary function symbol \(f\in\L'\) there always \emph{exists} \(d\in\CC\) with \(f(c_1,\ldots,c_n)=d\in\Sigma\) because there is a witness~\(d\) with
+\[\exists x(f(c_1,\ldots,c_n)\lequ x)\limp(f(c_1,\ldots,c_n)\lequ d)\in\Sigma\]
+and \(\exists x(f(c_1,\ldots,c_n)\lequ x)\in\Sigma\) by maximality.
+\end{proof}
+
+\noindent We now show that \(\A\)~is a model of~\(\Sigma\).
+
+\begin{lem}
+For every \(\L'\)-sentence \(\varphi\),
+\[\A\models\varphi\quad\iff\quad\varphi\in\Sigma\]
+so \(\Sigma=\Th(\A)\).
+\end{lem}
+\begin{proof}
+By induction on~\(\varphi\).
+
+The atomic cases are straightforward by induction on (variable-free!) terms and we omit the details. As an example,
+\[c\lequ d\in\Sigma\iff[c]=[d]\iff c^{\A}=d^{\A}\iff\A\models c\lequ d\]
+The boolean connective cases are trivial.
+
+If \(\varphi=\exists x\,\psi(x)\) and \(\A\models\varphi\), then there is \(c\in\CC\) with \(\A\models\psi[[c]]\), which implies \(\A\models\psi(c)\) by substitution and \(\psi(c)\in\Sigma\) by induction. But
+\[\psi(c)\limp\exists x\,\psi(x)\in\Sigma\]
+from logical axioms, so \(\varphi\in\Sigma\) by modus ponens. Conversely if \(\varphi\in\Sigma\), then there is a witness \(c\in\CC\) with
+\[\exists x\,\psi(x)\limp\psi(c)\in\Sigma\]
+so \(\psi(c)\in\Sigma\) and \(\A\models\psi(c)\) by induction. But this means \(\A\models\psi[[c]]\), so \(\A\models\varphi\).
+\end{proof}
+
+\noindent Finally, let \(\reduct{\A}\)~denote the reduct of~\(\A\) to~\(\L\). Then \(\reduct{\A}\models\Gamma\). This concludes the proof of the completeness theorem in the case that \(\L\)~is countable and \(\Gamma\)~consists of \(\L\)-sentences. Next time we will indicate how to handle the general case.
+\end{lecture}
+
+\begin{lecture}{February~12, 2024}
+Last time we completed the proof of the completeness theorem for a set of sentences in a countable language. We now indicate how to handle the general case. In what follows we assume familiarity with the basics of infinite cardinals.
+% NOTE: omitting cardinal interlude
+
+First, if \(\L\)~is still countable but \(\Gamma\)~is a consistent set of \(\L\)-formulas, we expand \(\Gamma\) to be maximally consistent with witnesses as before. We then define a model
+\[\A=(A,\text{interpretations})\]
+where \(A\)~is the set of equivalence classes of all \(\L\)-terms (not just constants) under the equivalence relation~\(\pequiv\) defined by
+\[t_1\pequiv t_2\quad\iff\quad t_1\lequ t_2\in\Gamma\]
+Define an interpretation~\(s\) for~\(\A\) by \(s:v\mapsto[v]\). Then \(\A\models\Gamma[s]\).
+
+If \(\L\)~is uncountable, we can use recursion on the ordinals (or Zorn's Lemma if we do not want to mention ordinals) to extend the previous arguments. In all cases we obtain a model~\(\A\) where \(\card{A}\le\max(\aleph_0,\card{\L})\).
+
+We now go deeper into model theory. Recall that if \(\Gamma\)~has arbitrarily large finite models, then \(\Gamma\)~has an infinite model by the compactness theorem.
+\begin{thm:uplosko}
+Let \(\Gamma\)~be a set of \(\L\)-formulas and suppose \(\Gamma\)~has an infinite \(\L\)-model. If \(\kappa\ge\max(\aleph_0,\card{\L})\), then \(\Gamma\)~has an \(\L\)-model of size~\(\kappa\).
+\end{thm:uplosko}
+\begin{proof}
+Let \(\L'=\L\union\{c_i\mid i\in\kappa\}\) where \(c_i\)~are new constant symbols. Define
+\[\Gamma'=\Gamma\union\{\,c_i\not\lequ c_j\mid i,j\in\kappa\text{ and }i\ne j\,\}\]
+If \(\Delta\subseteq\Gamma'\) is finite, then there are only finitely many constants~\(c_i\) mentioned in~\(\Delta\), so we can construct an \(\L'\)-model of~\(\Delta\) from an infinite \(\L\)-model of~\(\Gamma\). This means \(\Gamma'\)~is finitely satisfiable, so \(\Gamma'\)~is satisfiable by compactness. The \(\L\)-reduct of any \(\L'\)-model of~\(\Gamma'\) is an \(\L\)-model of~\(\Gamma\) of size at least~\(\kappa\).
+
+On the other hand, since \(\Gamma'\)~is satisfiable it is consistent. If we run the proof of the completeness theorem for~\(\Gamma'\) over~\(\L'\), we obtain an \(\L'\)-model of~\(\Gamma'\) size at most~\(\kappa\). The \(\L\)-reduct of this model will be an \(\L\)-model of~\(\Gamma\) of size exactly~\(\kappa\).
+\end{proof}
+
+\begin{thm:downlosko}
+If \(\Gamma\)~is a consistent set of \(\L\)-formulas, then \(\Gamma\)~has a model of size at most \(\max(\aleph_0,\card{\L})\).\qed
+\end{thm:downlosko}
+
+\begin{example}
+The theory of the ordered field~\(\R\) has a countable model.
+\end{example}
+
+\begin{defn}
+An \(\L\)-theory \(T\) is \emph{complete} if for all \(\L\)-sentences \(\varphi\), \(T\proves\varphi\) or \(T\proves\lnot\varphi\).
+\end{defn}
+
+\begin{example}
+For any \(\L\)-structure \(\A\), \(\Th(\A)\)~is complete.
+\end{example}
+
+\begin{example}
+The theory~\(\DLO\) of dense linear orders without endpoints is complete. This is because any countable model is isomorphic to~\((\Q,<)\), and we can reduce the general case to the countable case using L\"owenheim-Skolem, as we will see.
+\end{example}
+
+\begin{defn}
+An \(\L\)-theory \(T\)~is \emph{\(\kappa\)-categorical} if up to isomorphism there is at most one \(\L\)-model of~\(T\) of size~\(\kappa\).
+\end{defn}
+
+\begin{example}
+\(\DLO\)~is \(\aleph_0\)-categorical.
+\end{example}
+\noindent Next time we will study the relationship between categoricity and completeness more generally.
+\end{lecture}
+
+\begin{lecture}{February~14, 2024}
+\begin{example}
+In \(\L=\{E\}\), let \(\IEQ\)~be the theory of equivalence relations with exactly two infinite equivalence classes. Then \(\IEQ\)~is \(\aleph_0\)-categorical but is not \(\kappa\)-categorical for any \(\kappa>\aleph_0\).
+\end{example}
+\begin{proof}
+In any model of size~\(\aleph_0\), both equivalence classes must be of size~\(\aleph_0\), but this is not true for \(\kappa>\aleph_0\).
+\end{proof}
+
+\begin{quest}
+If \(\kappa=\aleph_1\), how many nonisomorphic models does~\(\IEQ\) have? If \(\kappa=\aleph_2\)?
+\end{quest}
+\noindent If \(\kappa=\aleph_1\), there are just two: one with equivalence classes of sizes \(\aleph_0,\aleph_1\) and one with equivalence classes of size \(\aleph_1,\aleph_1\). Similarly if \(\kappa=\aleph_2\), there are just three.
+
+We now look at additional examples of categoricity.
+\begin{example}
+In \(\L=\{+,0\}\), let~\(T\) be the theory of nontrivial divisible torsion-free abelian groups. Then \(T\)~is \(\kappa\)-categorical for all \(\kappa>\aleph_0\).
+\end{example}
+\begin{proof}
+We show that the models of~\(T\) are precisely the vector spaces over~\(\Q\).
+
+First if \(V\)~is a vector space over~\(\Q\), then the reduct of~\(V\) to~\(\L\) is a model of~\(T\). Conversely, Let \((G,+,0)\models T\). Given \(q=m/n\in\Q\) with \(n>0\) and \(g\in G\), let \(h\in G\) be the element with
+\[\underbrace{h+\cdots+h}_{n\text{ terms}}=g\]
+Note \(h\)~exists since \(G\)~is divisible, and \(h\)~is unique since \(G\)~is torsion-free. We set
+\[q\mult g=\underbrace{h+\cdots+h}_{m\text{ terms}}\]
+if \(m\ge 0\) and use \(-(-q)\mult g\) if \(m<0\). This defines a scalar multiplication of~\(\Q\) on~\(G\) and \(G\)~becomes a vector space over~\(\Q\).
+
+Now for any \(\Q\)-vector spaces \(V,W\) of size~\(\kappa\), we have
+\[\dim V=\kappa=\dim W\]
+so \(V\iso W\).
+\end{proof}
+\noindent Note \(T\)~is \emph{not} \(\aleph_0\)-categorical, as there are \(\aleph_0\) nonisomorphic models of~\(T\) of size~\(\aleph_0\).
+
+\begin{example}
+Let \(p\)~be zero or a prime number. Then \(\ACF_p\)~is \(\kappa\)-categorical for any \(\kappa>\aleph_0\), but it is not \(\aleph_0\)-categorical.
+\end{example}
+\begin{proof}
+A fact from algebra tells us that two algebraically closed fields are isomorphic if and only if they have the same characteristic and the same transcendence degree (maximal number of algebraically independent elements). If \(\kappa>\aleph_0\), then a field has size~\(\kappa\) if and only if it has transcendence degree~\(\kappa\).
+\end{proof}
+
+\noindent We now see how categoricity can imply completeness more generally:
+\begin{thm:losvaught}
+If \(T\)~has only infinite models and \(T\)~is \(\kappa\)-categorical for some \(\kappa\ge\max(\aleph_0,\card{\L})\), then \(T\)~is complete.
+\end{thm:losvaught}
+\begin{proof}
+We may assume that \(T\)~is consistent, hence satisfiable, so \(T\)~has an infinite model. By Upward L\"owenheim-Skolem, there is a model~\(\A\) of~\(T\) of size~\(\kappa\). For a sentence~\(\varphi\), we claim that
+\[\A\models\varphi\quad\iff\quad T\proves\varphi\]
+so \(T\)~is complete. If this were not the case, then there would be a model~\(\B\) of \(T\union\{\lnot\varphi\}\) of size~\(\kappa\), contradicting categoricity.
+\end{proof}
+\noindent We just refer to this as ``Vaught's test'' (no offense to \LL o\'s).
+
+\begin{example}
+\(\ACF_p\)~is complete. This means that any two algebraically closed fields of characteristic~\(p\) are elementarily equivalent.
+\end{example}
+
+\begin{cor}
+In~\(\L_{\fld}\), the following are equivalent for a sentence~\(\varphi\):
+\begin{enumerate}
+\item[(a)] \(\varphi\)~is true in~\(\C\)
+\item[(b)] \(\varphi\)~is true in all \(\ACF_0\)~models
+\item[(c)] \(\varphi\)~is true in some \(\ACF_0\)~model
+\item[(d)] \(\varphi\)~is true in \(\ACF_p\)~models for infinitely many primes~\(p\)
+\item[(e)] \(\varphi\)~is true in \(\ACF_p\)~models for all sufficiently large primes~\(p\)
+\end{enumerate}
+\end{cor}
+\begin{proof}
+We know that (a),(b),(c) are equivalent by completeness of \(\ACF_0\), and it is clear that (e)~implies (d).
+
+If (d)~holds, then if \(\Delta\subseteq\ACF_0\union\{\varphi\}\) is finite we can choose~\(p\) prime so that if
+\[\underbrace{1+\cdots+1}_{q\text{ terms}}\not\lequ 0\ \in\Delta\]
+then \(p>q\). By~(d) there is \(F\models\ACF_p\union\{\varphi\}\), so \(F\models\Delta\). This means \(\ACF_0\union\{\varphi\}\) is finitely satisfiable, hence satisfiable by compactness, hence consistent by soundness. Now \(\ACF_0\proves\varphi\) by completeness of~\(\ACF_0\), so (a),(b),(c) hold.
+
+If (e)~fails for~\(\varphi\), then (d)~holds for~\(\lnot\varphi\), so (a),(b),(c) hold for~\(\lnot\varphi\), so (a),(b),(c) fail for~\(\varphi\).
+\end{proof}
+\end{lecture}
+
+\begin{lecture}{February~19, 2024}
+We now look at a striking application of our results on~\(\ACF\) to algebra.
+\begin{defn}
+Let \(K\)~be a field. A map \(f:K^n\to K^n\) is called a \emph{polynomial map} over~\(K\) if there are polynomials \(g_1,\ldots,g_n\in K[x_1,\ldots,x_n]\) such that for all \(\alpha_1,\ldots,\alpha_n\in K\),
+\[f(\alpha_1,\ldots,\alpha_n)=(g_1(\alpha_1,\ldots,\alpha_n),\ldots,g_n(\alpha_1,\ldots,\alpha_n))\]
+We say \(f\)~has degree at most~\(d\) if there are polynomials \(g_1,\ldots,g_n\) of degree at most~\(d\).
+\end{defn}
+
+\begin{thm:ax}
+Any injective polynomial map over~\(\C\) is surjective.
+\end{thm:ax}
+\begin{proof}
+First observe that for any \(n,d\ge 1\) there is a sentence~\(\varphi_{n,d}\) (in the language of rings) such that for all fields~\(K\), \(K\models\varphi_{n,d}\) if and only if all injective polynomial maps~\(f\) over~\(K\) of degree at most~\(d\) are surjective. We claim that \(\ac{\F_p}\models\varphi_{n,d}\) for all primes~\(p\) and \(d\ge 1\), from which it follows that \(\C\models\varphi_{n,d}\) for all \(d\ge 1\) as desired.
+
+Suppose \(f\)~is an injective polynomial map of degree at most~\(d\) over~\(\ac{\F_p}\). Let \(\vec{a}\)~be the coefficients of~\(f\) and \(\vec{b}\in(\ac{\F_p})^n\). Let \(K\)~be the finite subfield of~\(\ac{\F_p}\) generated by \(\vec{a},\vec{b}\) over~\(\F_p\). Then the restriction of~\(f\) to~\(K\) is an injective map on a finite set, hence surjective, so \(\vec{b}\)~is in the range of~\(f\). Therefore \(f\)~is surjective.
+\end{proof}
+
+\begin{thm}
+\(\DLO\)~is \(\aleph_0\)-categorical and complete.
+\end{thm}
+\begin{proof}
+We use the ``back and forth'' method for categoricity, and then completeness follows from Vaught's test.
+
+Let \(\A=(A,<^{\A})\) and \(\B=(B,<^{\B})\) be countable models of~\(\DLO\). Write
+\[A=\{a_n\mid n\in\N\}\quad\text{and}\quad B=\{b_n\mid n\in\N\}\]
+We recursively define partial isomorphisms \(f_n:A\to B\). Set \(f_0=\{(a_0,b_0)\}\). Given \(f_{2n}\), define \(f_{2n+1}=f_{2n}\) if \(b_n\in\ran f_{2n}\), otherwise set
+\[f_{2n+1}=f_{2n}\union\{(a,b_n)\}\]
+where the choice of~\(a\) preserves ordering, which is possible since \(\A\models\DLO\).
+
+Similarly given \(f_{2n+1}\), define \(f_{2n+2}=f_{2n+1}\) if \(a_n\in\dom f_{2n+1}\), otherwise set
+\[f_{2n+2}=f_{2n+1}\union\{(a_n,b)\}\]
+where the choice of~\(b\) preserves ordering.
+
+Note \(f_k\subseteq f_{k+1}\) for all~\(k\). Define \(f=\bigunion_k f_k\). Then by construction \(f\)~is a partial isomorphism with \(\dom f=A\) and \(\ran f=B\), so \(f\)~is an isomorphism.
+\end{proof}
+
+\noindent In the language \(\L_{\grh}=\{R\}\) of graphs, let \(\RG\)~be the theory of nontrivial undirected graphs with no self-loops plus the extension axioms
+\[\forall x_1\cdots x_n\,\forall y_1\cdots y_n\Bigl(\,\bigland_{1\le i,j\le n}x_i\not\lequ y_j\limp\exists z\bigl(\,\bigland_{1\le i\le n}R(z,x_i)\land\bigland_{1\le i\le n}\lnot R(z,y_i)\,\bigr)\,\Bigr)\]
+
+\begin{thm}
+\(\RG\)~has a countable model.
+\end{thm}
+\begin{proof}
+Let \(G_0\)~be any countable graph. Build \(G_1\supseteq G_0\) such that for all \(X\subseteq G_0\) finite there is a new element \(z_X\in G_1\) related to everything in~\(X\) and nothing outside of~\(X\). Then \(G_1\)~is still countable. Given~\(G_k\), similarly construct~\(G_{k+1}\). Then \(G=\bigunion_k G_k\) is a countable model of~\(\RG\).
+\end{proof}
+
+\begin{thm}
+\(\RG\)~is \(\aleph_0\)-categorical and complete.
+\end{thm}
+\begin{proof}
+Again we use the ``back and forth'' method for categoricity, and completeness follows from Vaught's test.
+
+Let \(G_0\) and~\(G_1\) be countable models of~\(\RG\). Write
+\[G_0=\{a_n\mid n\in\N\,\}\quad\text{and}\quad G_1=\{b_n\mid n\in\N\,\}\]
+We recursively define partial isomorphisms \(f_n:G_0\to G_1\). Set \(f_0=\varnothing\). Given~\(f_{2n}\), if \(b_n\not\in\ran f_{2n}\) we use an extension axiom to choose \(a\in G_0\) so that for all \(c\in\dom f_{2n}\)
+\[R^{G_0}(a,c)\iff R^{G_1}(b_n,f_{2n}(c))\]
+and we define \(f_{2n+1}=f_{2n}\union\{(a,b_n)\}\). Similarly given \(f_{2n+1}\) we define \(f_{2n+2}\) to ensure \(a_n\in\dom f_{2n+2}\). Then \(f=\bigunion_k f_k\) is an isomorphism from \(G_0\) to~\(G_1\).
+\end{proof}
+
+\noindent The theory \(\RG\)~axiomatizes the ``almost sure'' theory of random graphs, but we omit the details.
+
+% NOTE: the following was really from 2024-02-26 but spiritually belongs here
+We summarize examples of \(\kappa\)-categoricity we have seen:
+\begin{itemize}
+\item For \(\kappa\ge\aleph_0\): pure sets.
+\item For \(\kappa=\aleph_0\) but not \(\kappa>\aleph_0\): \(\DLO\), \(\IEQ\), \(\RG\).
+\item For \(\kappa>\aleph_0\) but not \(\kappa=\aleph_0\): \(\ACF_p\), vector spaces over~\(\Q\).
+\end{itemize}
+Here is another example of the latter sort:
+\begin{example}
+\(\Th(\N,S)\)~is \(\kappa\)-categorical for all \(\kappa>\aleph_0\).
+\end{example}
+\begin{proof}
+Let \(\A\models\Th(\N,S)\) with \(\card{A}=\kappa>\aleph_0\). There is a unique element \(a_0\in A\) with \(\A\models\forall y(Sy\not\lequ x)[a_0]\), which plays the role of zero. Let \(a_n=(S^{\A})^n(a_0)\), which plays the role of~\(n\). For any element \(c\not\in\{a_n\mid n\in\N\}\), \(c\)~is contained in a chain that looks like~\(\Z\) because it must have predecessors and successors disjoint from the~\(a\)'s. So \(\A\)~consists of \(\N\)~plus \(\kappa\)-many disjoint \(\Z\)-chains:
+\[\A\iso(\N\union\bigunion_{\kappa}\Z,S)\]
+Therefore any two such models are isomorphic.
+\end{proof}
+\noindent We omit a proof that the theory has \(\aleph_0\)-many nonisomorphic models of size~\(\aleph_0\).
+% NOTE: omitting proof
+
+We have not seen an example of a theory which is \(\kappa\)-categorical for some but not all \(\kappa>\aleph_0\). It turns out we will never see one:
+\begin{thm:categoricity}
+If a theory is \(\kappa\)-categorical for some \(\kappa>\aleph_0\), then it is \(\kappa\)-categorical for all \(\kappa>\aleph_0\).\qed
+\end{thm:categoricity}
+\end{lecture}
+
+\begin{lecture}{February~21, 2024}
+Let \(I\)~be an infinite set and suppose \(\{\M_i\mid i\in I\}\) is a family of \(\L\)-structures. We want to construct an \(\L\)-structure \(\M\) such that for all \(\L\)-sentences \(\varphi\),
+\[\M\models\varphi\quad\iff\quad\M_i\models\varphi\text{ for ``most'' }i\in I\]
+This structure~\(\M\) will be an ultraproduct of the~\(\M_i\). In order to define what ``most'' means, we use the concept of an ultrafilter.
+
+\begin{defn}
+A \emph{filter} on an infinite set~\(I\) is a set \(\FF\subseteq\P(I)\) such that
+\begin{itemize}
+\item \(I\in\FF\) but \(\varnothing\not\in\FF\)
+\item If \(A\in\FF\) and \(A\subseteq B\subseteq I\), then \(B\in\FF\)
+\item If \(A,B\in\FF\), then \(A\sect B\in\FF\)
+\end{itemize}
+The filter~\(\FF\) is an \emph{ultrafilter} if in addition
+\begin{itemize}
+\item If \(A\subseteq I\), then \(A\in\FF\) or \(I\setminus A\in\FF\)
+\end{itemize}
+An ultrafilter~\(\FF\) is \emph{principal} if there is a finite \(A\in\FF\), otherwise it is \emph{non-principal} or \emph{free}.
+\end{defn}
+\noindent Note \(\FF\)~is principal if and only if there is a unique \(a\in I\) such that
+\[\FF=\{\,B\subseteq I\mid a\in B\,\}\]
+Indeed, if this condition holds then \(\{a\}\in\FF\) is finite. If \(A=\{a_1,\ldots,a_n\}\in\FF\), then there is~\(a_i\) with \(\{a_i\}\in\FF\) otherwise
+\[\varnothing=A\sect(I\setminus\{a_1\})\sect\cdots\sect(I\setminus\{a_n\})\in\FF\]
+which is a contradiction. Now if \(a_i\in B\subseteq I\) then \(B\in\FF\), and conversely if \(B\in\FF\) then \(a_i\in B\) otherwise \(\varnothing=\{a_i\}\sect B\in\FF\). Clearly \(a_i\)~is unique. So the condition holds.
+
+Intuitively, a filter is a set of ``large'' subsets of~\(I\).
+
+\begin{example}
+The set
+\[\Cofin=\{\,A\subseteq I\mid I\setminus A\text{ is finite}\,\}\]
+of cofinite subsets of~\(I\) is a filter on~\(I\).
+\end{example}
+
+\begin{example}
+The set
+\[F=\{\,A\subseteq\R\mid\R\setminus A\text{ has Lebesgue measure zero}\,\}\]
+is a filter on~\(\R\).
+\end{example}
+
+\begin{lem}
+If \(\FF\)~is a filter on~\(I\), then there is an ultrafilter \(\U\supseteq\FF\).
+\end{lem}
+\begin{proof}
+By choice and recursion on the ordinals.
+
+Write \(\P(I)=\seq{A_{\alpha}\mid\alpha<\kappa}\). We construct an increasing sequence of filters~\(\FF_{\alpha}\) on~\(I\) such that \(\FF_0=\FF\) and for all \(\alpha<\kappa\),
+\[A_{\alpha}\in\FF_{\alpha}\quad\text{or}\quad I\setminus A_{\alpha}\in\FF_{\alpha}\]
+Suppose \(\FF_{\alpha}\)~has been constructed for all \(\alpha<\beta<\kappa\). Set
+\[\HH=\bigunion_{\alpha<\beta}\FF_{\alpha}\]
+Then \(\HH\)~is a filter. If \(I\setminus A_{\beta}\in\HH\), set \(\FF_{\beta}=\HH\). Otherwise let \(\FF_{\beta}\)~be the filter generated by~\(\HH\) and \(A_{\beta}\):
+\[\FF_{\beta}=\{\,C\subseteq I\mid B\sect A_{\beta}\subseteq C\text{ for some }B\in\HH\,\}\]
+Set \(\U=\bigunion_{\alpha<\kappa}\FF_{\alpha}\). Then \(\U\)~is an ultrafilter.
+\end{proof}
+
+\begin{cor}
+There is a free ultrafilter on~\(I\).
+\end{cor}
+\begin{proof}
+Take an ultrafilter containing~\(\Cofin\).
+\end{proof}
+
+\begin{defn}
+Let \(I\)~be an infinite set and \(\{\M_i\mid i\in I\}\) a family of \(\L\)-structures. Let \(\U\)~be a free ultrafilter on~\(I\). The \emph{ultraproduct} of the family over~\(\U\) is the \(\L\)-structure
+\[\M=\bigl(\prod_{i\in I}\M_i\bigr)/\U=(M,\ldots)\]
+where \(M\)~is the set of equivalence classes of~\(\prod_{i\in I}M_i\) under the equivalence relation given by \(f\uequiv_{\U}g\) if and only if \(\{i\in I\mid f(i)=g(i)\}\in\U\) and the interpretations are as follows:
+\begin{itemize}
+\item \emph{Constants:} \(c^{\M}=[i\mapsto c^{\M_i}]\)
+\item \emph{Relations:} \(R^{\M}([f_1],\ldots,[f_n])\iff\{i\in I\mid R^{\M_i}(f_1(i),\ldots,f_n(i))\}\in\U\)
+\item \emph{Functions:} \(g^{\M}([f_1],\ldots,[f_n])=[f]\iff\{i\in I\mid g^{\M_i}(f_1(i),\ldots,f_n(i))=f(i)\}\in\U\)
+\end{itemize}
+\end{defn}
+\noindent These interpretations are well-defined by the ultrafilter properties of~\(\U\).
+
+The fundamental theorem of ultraproducts is:
+\begin{thm:los}
+Let \(\varphi(x_1,\ldots,x_n)\) be an \(\L\)-formula. Then
+\[\M\models\varphi([f_1],\ldots,[f_n])\quad\iff\quad\{\,i\in I\mid\M_i\models\varphi(f_1(i),\ldots,f_n(i))\,\}\in\U\]
+\end{thm:los}
+\begin{proof}
+By induction on~\(\varphi\) using the ultrafilter properties of~\(\U\).
+\end{proof}
+
+\begin{example}
+Let \(\U\)~be a free ultrafilter on the set of prime numbers. Then
+\[\prod_p\ac{\F_p}/\U\models\ACF_0\]
+\end{example}
+\end{lecture}
+
+\begin{lecture}{February~26, 2024}
+Using ultraproducts, we can give an alternative proof of compactness:
+\begin{thm:compactness}
+If \(\Gamma\)~is finitely satisfiable, then \(\Gamma\)~is satisfiable.
+\end{thm:compactness}
+\begin{proof}
+Suppose \(\Gamma\)~is finitely satisfiable, and assume without loss of generality that it is closed under implication (so \(\Gamma\mplies\varphi\) implies \(\varphi\in\Gamma\)). Let
+\[I=\{\,\Delta\subseteq\Gamma\mid\Delta\text{ is finite}\,\}\]
+For each \(\varphi\in\Gamma\), let
+\[X_{\varphi}=\{\,\Delta\in I\mid\Delta\mplies\varphi\,\}\]
+and let
+\[\FF=\{\,X\subseteq I\mid X\supseteq X_{\varphi}\text{ for some }\varphi\in\Gamma\,\}\]
+Then \(\FF\)~is a filter, and is contained in an ultrafilter~\(\U\). If \(\M_{\Delta}\models\Delta\) for each \(\Delta\in I\), define
+\[\M=\prod_{\Delta\in I}\M_{\Delta}/\U\]
+Then \(\M\models\varphi\) for all \(\varphi\in\Gamma\) by \LL o\'s Theorem.
+\end{proof}
+
+\begin{defn}
+In the definition of ultraproduct, if \(\M_i=\M\) for all \(i\in I\), then
+\[\M^*=\M^I/\U=\Ult_I(\M,\U)\]
+is called an \emph{ultrapower} of~\(\M\).
+\end{defn}
+\noindent Note the elements of~\(\M^*\) are~\([f]\) for \(f:I\to M\).
+
+We can embed~\(\M\) into~\(\M^*\). For \(a\in M\) define \(c_a:I\to M\) by \(c_a(i)=a\), and define \(j:\M\to\M^*\) by \(j(a)=[c_a]\).
+\begin{lem}
+The function \(j:\M\to\M^*\) is an elementary embedding.
+\end{lem}
+\begin{proof}
+For \(a_1,\ldots,a_n\in M\),
+\begin{align*}
+\M^*\models\varphi[j(a_1),\ldots,j(a_n)]&\iff\M^*\models\varphi[[c_{a_1}],\ldots,[c_{a_n}]]\\
+	&\iff\M\models\varphi[a_1,\ldots,a_n]\text{ for ``most'' }i\in I\\
+	&\iff\M\models\varphi[a_1,\ldots,a_n]\qedhere
+\end{align*}
+\end{proof}
+\noindent This allows us to identify~\(\M\) with~\(j(\M)\) and write \(\M\substrucel\M^*\). However, this is only interesting if \(\M^*\)~is a \emph{proper} extension.
+
+\begin{lem}
+If \(\card{I}\le\card{M}\) and \(\U\)~is free, then \(j\)~is not surjective.
+\end{lem}
+\begin{proof}
+We need \(f:I\to M\) such that for all \(a\in M\), \([f]\ne[c_a]\). This is possible by taking~\(f\) to be injective, so
+\[\card{\{\,i\in I\mid f(i)=a\,\}}\le 1\qedhere\]
+\end{proof}
+\noindent If \(\card{I}>\card{M}\) or \(\U\)~is principal, then \(\M^*=\M\).
+
+\begin{example}
+In \(\L_{\ST}=\{\in\}\), let \(I\subseteq\Ord\) (for example let~\(I\) be a cardinal), let \(\U\)~be a free ultrafilter on~\(I\), let \(V\)~be a model of set theory, and consider~\(\Ult(V,\U)\).
+\end{example}
+\begin{quest}
+When is \(\Ult(V,\U)\) well-founded?
+\end{quest}
+\noindent Suppose there is a descending chain
+\[[f_0]\ni[f_1]\ni\cdots\]
+For each~\(n\), let
+\[A_n=\{\,\alpha\in I\mid f_n(\alpha)\ni f_{n+1}(\alpha)\,\}\in\U\]
+If \(\alpha\in\bigsect_n A_n\in\U\), then we would have
+\[f_0(\alpha)\ni f_1(\alpha)\ni\cdots\]
+which contradicts well-foundedness of~\(V\), so \(\bigsect_n A_n\not\in\U\). By contrapositive, if \(\U\)~is closed under countable intersection, then \(\Ult(V,\U)\)~is well-founded.
+\begin{defn}
+An ultrafilter is called \emph{countably complete} if it is closed under countable intersection.
+\end{defn}
+\end{lecture}
+
+% TODO: review
+\begin{lecture}{February~28, 2024}
+We now move on to the incompleteness theorems. In \(\L_{\PA}=\{+,\mult,<,S,0,1\}\), we let~\(\PA\) denote the set of axioms of Peano arithmetic and \(\A=(\N,+,\mult,<,S,0,1)\) the standard model of arithmetic. In what follows, we use the fact that \(\A\models\PA\), so in particular \(\PA\)~is consistent.\footnote{This fact, like everything else in these notes, is proved using our background theory, which may itself be inconsistent.}
+\begin{thm:incompleteness1}
+There is an \(\L_{\PA}\)-sentence \(\varphi\) such that \(\PA\not\proves\varphi\) but \(\A\models\varphi\).
+\end{thm:incompleteness1}
+\noindent The theorem also holds for any \(T\supseteq\PA\) which is consistent and recursive. The idea of the proof is to construct a sentence
+\[\varphi=\text{``\(\PA\)~does not prove me''}\]
+In order to do this, we need to be able to write this in~\(\L_{\PA}\), which involves writing things like
+\begin{itemize}
+\item ``\(x\)~is a proof (deduction)''
+\item ``\(x\)~is a sentence''
+\item ``\(x\)~is a finite sequence of symbols''
+\end{itemize}
+Since the~\(x\)'s here are natural numbers, we need to ``code'' the relevant objects as natural numbers. This is possible by taking the primitives to be natural numbers and coding sequences of natural numbers. The coding needs to be recursive---that is, simple enough to do on a computer---so that it can be done within arithmetic. This motivates the study of recursion theory.
+
+In our development of recursion theory, we will see a correspondence between the complexity of formulas in~\(\L_{\PA}\) (in the number of alternating quantifiers under logical equivalence) and the complexity of subsets of~\(\N^k\) defined by them:
+\begin{center}
+\begin{tabular}{|c|c|c|}
+\hline
+\textbf{Type}&\textbf{Formulas}&\textbf{Sets}\\
+\hline
+\(\Delta_0\)&Bounded quantifiers&Primitive recursive\footnotemark\\
+\(\Sigma_1\)&\(\exists x(\cdots\Delta_0\cdots)\)&Recursively enumerable\\
+\(\Pi_1\)&\(\forall x(\cdots\Delta_0\cdots)\)&Co-recursively enumerable\\
+\(\Delta_1\)&\(\Sigma_1\sect\Pi_1\)&Recursive\\
+\(\Sigma_2\)&\(\exists y(\cdots\Pi_1\cdots)\)&\\
+\(\Pi_2\)&\(\forall y(\cdots\Sigma_1\cdots)\)&\\
+\(\Delta_2\)&\(\Sigma_2\sect\Pi_2\)&\\
+\vdots&\vdots&\vdots\\
+\hline
+\end{tabular}
+\end{center}
+\footnotetext{The \(\Delta_0\)~formulas (as defined in these notes) define primitive recursive sets, but not every primitive recursive set is defined by a~\(\Delta_0\) formula. Some authors define the~\(\Delta_0\) sets to be the primitive recursive sets, while others define them to be the recursive sets. This change does not affect higher levels of the hierarchy of sets, by Matiyasevich's Theorem.}
+This is the \emph{arithmetic hierarchy} which we will study in more detail later. We start with the definition of primitive recursive functions.
+
+\begin{defn}
+The class of \emph{primitive recursive} functions is the smallest class~\(\CC\) of (total) functions \(\N^k\to\N\) containing
+\begin{itemize}
+\item \emph{Zero:} \(x\mapsto 0\)
+\item \emph{Successor:} \(x\mapsto S(x)\)
+\item \emph{Projections:} \((x_1,\ldots,x_k)\mapsto x_i\)
+\end{itemize}
+which is closed under composition, and is also closed under \emph{primitive recursion}: if \(g,h\in\CC\), then \(f\)~defined by
+\begin{align*}
+f(\vec{x},0)&=g(\vec{x})\\
+f(\vec{x},S(y))&=h(\vec{x},y,f(\vec{x},y))
+\end{align*}
+is also in~\(\CC\).
+\end{defn}
+
+\begin{example}
+Any constant function is primitive recursive.
+\end{example}
+
+\begin{example}
+Addition \(f(x,y)=x+y\) is primitive recursive because
+\begin{align*}
+f(x,0)&=0\\
+f(x,S(y))&=S(f(x,y))
+\end{align*}
+\end{example}
+
+\begin{example}
+Multiplication \(f(x,y)=x\mult y\) is primitive recursive because
+\begin{align*}
+f(x,0)&=0\\
+f(x,S(y))&=f(x,y)+x
+\end{align*}
+\end{example}
+\noindent Similarly the exponential and factorial functions are primitive recursive.
+
+\begin{example}
+The truncated predecessor function
+\[\pred(x)=\begin{cases}
+x-1&\text{if }x>0\\
+0&\text{if }x=0
+\end{cases}\]
+is primitive recursive. Similarly truncated subtraction
+\[x\minus y=\begin{cases}
+x-y&\text{if }x\ge y\\
+0&\text{otherwise}
+\end{cases}\]
+is primitive recursive.
+\end{example}
+
+\begin{example}
+The signal (or sign) function
+\[\sig(x)=\begin{cases}
+1&\text{if }x\ne 0\\
+0&\text{if }x=0
+\end{cases}\]
+is primitive recursive.
+\end{example}
+
+\begin{example}
+If \(f(\vec{x},y)\) is primitive recursive, then so are the bounded sum and product functions given by
+\begin{align*}
+(\vec{x},n)&\mapsto\sum_{y\le n}f(\vec{x},y)\\
+(\vec{x},n)&\mapsto\prod_{y\le n}f(\vec{x},y)
+\end{align*}
+\end{example}
+
+\begin{defn}
+A relation on~\(\N^k\) or subset of~\(\N^k\) is \emph{primitive recursive} if its characteristic function is primitive recursive.
+\end{defn}
+
+\begin{lem}
+If \(P(\vec{x})\) and~\(Q(\vec{x})\) are primitive recursive relations, then so are \(P(\vec{x})\land Q(\vec{x})\), \(P(\vec{x})\lor Q(\vec{x})\), and~\(\lnot P(\vec{x})\). In particular if \(A,B\subseteq\N^k\) are primitive recursive, then so are \(A\sect B\), \(A\union B\), and~\(\N^k\setminus A\).
+\end{lem}
+\begin{proof}
+If \(\chi_P\) and~\(\chi_Q\) are the characteristic functions of \(P\) and~\(Q\), respectively, then \(\chi_{\lnot P}=1\minus\chi_P\), \(\chi_{P\land Q}=\chi_P\mult\chi_Q\), and \(\chi_{P\lor Q}=\sig(\chi_P+\chi_Q)\).
+\end{proof}
+
+\begin{lem}
+If \(P(\vec{x},y)\)~is a primitive recursive relation and \(g(\vec{x})\)~is a primitive recursive function, then the relations
+\begin{align*}
+&\bigl(\exists y\le g(\vec{x})\bigr)\,P(\vec{x},y)\\
+&\bigl(\forall y\le g(\vec{x})\bigr)\,P(\vec{x},y)
+\end{align*}
+are primitive recursive.
+\end{lem}
+\begin{proof}
+By taking bounded sums and products.
+\end{proof}
+
+\begin{example}
+The relation \(x\divides y\) is primitive recursive because
+\[x\divides y\quad\iff\quad(\exists z\le y)(x\mult z=y)\]
+\end{example}
+
+\begin{example}
+The set of primes is primitive recursive because
+\[x\text{ is prime}\quad\iff\quad(x>1)\land(\forall y<x)(y\divides x\limp y=1)\]
+\end{example}
+\end{lecture}
+
+\begin{lecture}{March~4, 2024}
+We continue our study of primitive recursion.
+\begin{lem}
+If a function is primitive recursive, then its graph is primitive recursive.\footnote{The converse is false, as witnessed by the Ackermann function for example.}
+\end{lem}
+\begin{proof}
+Let \(f\)~be primitive recursive. The characteristic function of the graph of~\(f\) is
+\begin{align*}
+\chi_f(\vec{x},y)&=\begin{cases}
+1&\text{if }f(\vec{x})=y\\
+0&\text{otherwise}\\
+\end{cases}\\
+&=1\minus\bigl((f(\vec{x})\minus y)+(y\minus f(\vec{x}))\bigr)
+\end{align*}
+which is primitive recursive.
+\end{proof}
+
+\noindent We now primitively recursively code sequences of numbers. First:
+\begin{lem}
+For \(n\ge 0\), let \(p_n\)~denote the \(n\)-th prime. The function \(n\mapsto p_n\) is primitive recursive.
+\end{lem}
+\begin{proof}
+Because \(p_0=2\) and \(p_{n+1}\)~is the least prime~\(p\) with \(p_n<p<p_n!\).
+\end{proof}
+
+\noindent Consider the prime coding given by
+\[\seq{a_0,\ldots,a_{n-1}}\mapsto\prod_{i=0}^{n-1}p_i^{a_i+1}\]
+Given the number on the right, we can primitive recursively recover the numbers \(a_0,\ldots,a_{n-1}\).
+
+\begin{lem}
+There is an \(\L_{\PA}\)-formula \(\Seq(x)\) such that \(\A\models\Seq[m]\) if and only if there exists a sequence \(\seq{a_0,\ldots,a_{n-1}}\) such that \(m=\prod_{i=0}^{n-1}p_i^{a_i+1}\).
+\end{lem}
+\begin{proof}
+\[\Seq(x)=(x>1)\land(\forall p\le x)(\forall q\le p)\bigl(\,(p\text{ prime}\land q\text{ prime}\land p\divides x)\limp q\divides x\,\bigr)\qedhere\]
+\end{proof}
+
+\begin{lem}
+There are primitive recursive functions \(\len(x)\) and~\(\seq{x}_i\) with
+\begin{align*}
+\len(x)&=\begin{cases}
+n&\text{if }x\text{ codes a sequence of length }n\\
+0&\text{otherwise}
+\end{cases}\\
+\seq{x}_i&=\begin{cases}
+a_i&\text{if }x\text{ codes }\seq{a_0,\ldots,a_i,\ldots,a_{n-1}}\\
+0&\text{otherwise}
+\end{cases}
+\end{align*}
+\end{lem}
+\begin{proof}
+In the case that \(x\)~codes a sequence, which is a primitive recursive property by the previous lemma, its length~\(n\) is least such that \(p_{n-1}\divides x\) but \(p_n\ndivides x\), and for \(i<\len(x)\) we have \(\seq{x}_i=a\) for \(a\)~least such that \(p_i^{a+1}\divides x\) but \(p_i^{a+2}\ndivides x\).
+\end{proof}
+
+\noindent By coding sequences we can perform simultaneous primitive recursion:
+\begin{cor}
+If \(g_1,\ldots,g_n:\N^k\to\N\) and \(h_1,\ldots,h_n:\N^{k+n+1}\to\N\) are primitive recursive and \(f_1,\ldots,f_n:\N^{k+1}\to\N\) are defined by
+\begin{align*}
+f_i(\vec{x},0)&=g_i(\vec{x})\\
+f_i(\vec{x},y+1)&=h_i(\vec{x},y,f_1(\vec{x},y),\ldots,f_n(\vec{x},y))
+\end{align*}
+then the~\(f_i\) are primitive recursive.
+\end{cor}
+\begin{proof}
+Let~\(F(\vec{x},y)\) code the sequence \(\seq{f_1(\vec{x},y),\ldots,f_n(\vec{x},y)}\):
+\[F(\vec{x},y)=\prod_{i=0}^{n-1}p_i^{f_{i+1}(\vec{x},y)+1}\]
+Then
+\begin{align*}
+F(\vec{x},0)&=\prod_{i=0}^{n-1}p_i^{g_{i+1}(\vec{x})+1}\\
+F(\vec{x},y+1)&=\prod_{i=0}^{n-1}p_i^{h_{i+1}(\vec{x},y,\seq{F(\vec{x},y)}_0,\ldots,\seq{F(\vec{x},y)}_{n-1})+1}
+\end{align*}
+It follows that \(F\)~is primitive recursive, so the~\(f_i\) are also.
+\end{proof}
+
+\noindent In what follows we work with \emph{partial} functions~\(f\). We write~\(f(x)\defined\) to indicate that \(f(x)\)~is defined, and we write \(f(x)\undefined\) or \(f(x)={\undefined}\) to indicate that \(f(x)\)~is undefined. We also write \(f(x)\defined=y\) or the usual \(f(x)=y\) to indicate that \(f(x)\)~is defined and equal to~\(y\), and \(f(x)\defined\ne y\) to indicate that \(f(x)\)~is defined but not equal to~\(y\). (On the other hand \(f(x)\ne y\) allows that \(f(x)\)~is undefined.)
+
+When working with partial functions we must be careful with composition. For example if \(f=gh\), then \(f(x)\defined\) if and only if \(h(x)\defined\) and~\(g(h(x))\defined\). Similarly if \(f\)~is defined recursively by \(f(0)=g(0)\) and \(f(y+1)=h(f(y))\) for all~\(y\), then \(f(y)\defined\) if and only if \(g(0)\defined\), \(h(g(0))\defined\), \(h(h(g(0)))\defined\), and so on up to~\(f(y)\).
+
+The class of recursive functions extends the class of primitive recursive functions through search:
+\begin{defn}
+The class of \emph{(partial) recursive} functions is the smallest class~\(\CC\) of partial functions \(\N^k\pto\N\) which contains the zero, successor, and projection functions and is closed under composition, primitive recursion, and \emph{unbounded search} (also called \emph{unbounded minimization}): if \(g\in\CC\), then \(f\)~defined by
+\[f(\vec{x})=\least y\bigl(\,(\forall z<y)\,g(\vec{x},z)\defined\ne0\text{ and }g(\vec{x},y)=0\,\bigr)\]
+is also in~\(\CC\), where \(\least y\)~means minimum~\(y\) and is undefined if there is no such~\(y\). The \emph{total recursive} functions are the total functions in~\(\CC\).
+\end{defn}
+
+\noindent It is easy to see that we can also search for output values other than zero, and we can search over input \emph{sequences} using a coding of sequences as above.
+
+\begin{defn}
+A relation on~\(\N^k\) or subset of~\(\N^k\) is \emph{recursive} if its characteristic function is (total) recursive.
+\end{defn}
+
+\begin{warn}
+\emph{The graph of a recursive function need not be recursive!} However, the graph of a \emph{total} recursive function is recursive. In fact, we will see later that a total function is recursive if and only if its graph is recursive, while a partial function is recursive if and only if its graph is \emph{recursively enumerable}.
+\end{warn}
+
+\noindent We can now formally define the arithmetic hierarchy:
+\begin{defn}
+Let \(A\subseteq\N^k\).
+\begin{itemize}
+\item \(A\)~is \(\Sigma_1\) if there is a recursive set \(B\subseteq\N^{k+m}\) such that
+\[A=\bigl\{\,\vec{x}\mid\exists\vec{y}(\vec{y},\vec{x})\in B\,\bigr\}\]
+\item \(A\)~is \(\Pi_1\) if there is a recursive set \(B\subseteq\N^{k+m}\) such that
+\[A=\bigl\{\,\vec{x}\mid\forall\vec{y}(\vec{y},\vec{x})\in B\,\bigr\}\]
+\item \(A\)~is \(\Delta_1\) if it is both \(\Sigma_1\) and~\(\Pi_1\).
+\end{itemize}
+More generally, \(A\)~is \(\Sigma_{n+1}\) if there is a \(\Pi_n\)~set \(B\) for which the first equality above holds, and dually for~\(\Pi_{n+1}\); \(A\)~is \(\Delta_n\) if it is both \(\Sigma_n\) and~\(\Pi_n\). All of these definitions can be extended to relations, and to functions via their graphs. The \emph{arithmetic hierarchy} is \(\bigunion_n(\Sigma_n\union\Pi_n)\).
+\end{defn}
+
+\noindent We will see later that a set is~\(\Delta_1\) if and only if it is recursive, and that the hierarchy does not collapse. The proofs of the following basic facts are left to the reader:
+\begin{lem}\
+\begin{enumerate}
+\item[(a)] A set is~\(\Sigma_n\) if and only if its complement is~\(\Pi_n\).
+\item[(b)] \(\Sigma_n\union\Pi_n\subseteq\Delta_{n+1}\)
+\end{enumerate}
+\end{lem}
+\end{lecture}
+
+\begin{lecture}{March~6, 2024}
+We now introduce a computational model for recursive functions.
+
+\begin{defn}
+A \emph{register machine} is a machine with infinitely many \emph{registers} \(R_1,R_2,\ldots\) of natural numbers which is able to run a \emph{program} consisting of a finite sequence of \emph{instructions} \(I_1,\ldots,I_k\) of the following types:
+\begin{center}
+\begin{tabular}{|l|l|l|}
+\hline
+\textbf{Type}&\textbf{Code}&\textbf{Effect}\\
+\hline
+Zero&\(Z(n)\)&\(R_n\from 0\)\\
+Successor&\(S(n)\)&\(R_n\from R_n+1\)\\
+Transfer&\(T(n,m)\)&\(R_m\from R_n\)\\
+Jump&\(J(n,m,s)\)&If \(R_m=R_n\), jump to~\(I_s\), else continue\\
+Halt&\(H\)&Halt the machine\\
+\hline
+\end{tabular}
+\end{center}
+By convention, the last instruction of a program is~\(H\), and invalid instructions like \(J(n,m,s)\) where \(s>k\) are treated as~\(H\). Each run of an instruction is a \emph{step}.
+
+A register machine program is run on \emph{input} \(\vec{x}=\seq{x_1,\ldots,x_m}\) when it is run with initial register configuration \(R_1=x_1\), \ldots, \(R_m=x_m\), \(R_{m+1}=0\), \ldots. If the machine eventually halts after a finite number of steps, the \emph{output} is the value of~\(R_1\) when it halts, otherwise the output is undefined. This is a \emph{computation}.
+\end{defn}
+\noindent Note since programs are finite, any program can be coded as a natural number, and any computation uses only finitely many registers.
+
+\begin{defn}
+A function \(f:\N^k\pto\N\) is \emph{register machine computable} if there is a register machine program which computes it---that is, if there is a program~\(P\) such that for all \(\vec{x}\in\N^k\), \(\vec{x}\in\dom f\) if and only if \(P\)~halts when run on input~\(\vec{x}\) and in this case its output is~\(f(\vec{x})\).
+\end{defn}
+
+\begin{example}
+The function \(f(x,y)=x+y\) is computed by the following program:
+\begin{enumerate}
+\item \(Z(3)\)
+\item \(J(2,3,6)\)
+\item \(S(1)\)
+\item \(S(3)\)
+\item \(J(1,1,2)\)
+\item \(H\)
+\end{enumerate}
+This program works by repeatedly incrementing \(x\) in~\(R_1\) until it is equal to \(x+y\). The register~\(R_3\) is used as a counter. Note instruction~\(5\) always causes a jump back to instruction~\(2\) since it is always true that \(R_1=R_1\).
+\end{example}
+
+\begin{thm}
+A function is register machine computable if and only if it is recursive.
+\end{thm}
+\begin{proof}
+Suppose \(f\)~is computable by the program~\(P_f\) with instructions \(I_1,\ldots,I_m\) using registers \(R_1,\ldots,R_n\). Let \(g_i,g\) be defined by
+\begin{align*}
+g_i(\vec{x},s)&=\text{the contents of }R_i\text{ after step }s\text{ of }P_f\text{ on }\vec{x}\\
+g(\vec{x},s)&=\begin{cases}
+j&\text{if }P_f\text{ is running }I_j\text{ at step }s\\
+0&\text{if }P_f\text{ has halted by step }s
+\end{cases}
+\end{align*}
+These functions are primitive recursive, so
+\[h(\vec{x})=\least s\bigl(g(\vec{x},s)=0\bigr)\]
+is recursive, and hence
+\[f(\vec{x})=g_1(\vec{x},h(\vec{x}))\]
+is also recursive.
+
+Conversely the zero, successor, and projection functions are clearly computable. If the functions \(g\) and~\(h\) are computable by the programs \(P_g\) and~\(P_h\), then \(f=gh\) is computable by the program~\(P_f\) which first runs~\(P_h\) and then runs~\(P_g\). Similarly if \(f\)~is defined by primitive recursion from \(g\) and~\(h\), then \(f\)~is computable by the program~\(P_f\) which runs~\(P_g\) and then repeatedly runs~\(P_h\) as many times as needed. If \(f\)~is defined by unbounded search on~\(g\), then \(f\)~is computable by the program~\(P_f\) which repeatedly runs~\(P_g\) on inputs \(0,1,\ldots\) until it halts with output~\(0\) (if ever). It follows that every recursive function is computable.
+\end{proof}
+
+\noindent We now define complexity of formulas in terms of alternating quantifiers:
+\begin{defn}
+Let \(\varphi\)~be an \(\L_{\PA}\)-formula.
+\begin{itemize}
+\item \(\varphi\)~is \(\Delta_0\) if it is equivalent in~\(\A\) to a formula with only bounded quantifiers.
+\item \(\varphi\)~is \(\Sigma_1\) if it is equivalent in~\(\A\) to a formula of the form
+\[\exists x_1\cdots\exists x_n\psi\]
+where \(\psi\)~is \(\Delta_0\).
+\item \(\varphi\)~is \(\Pi_1\) if it is equivalent in~\(\A\) to a formula of the form
+\[\forall x_1\cdots\forall x_n\psi\]
+where \(\psi\)~is \(\Delta_0\).
+\item \(\varphi\)~is \(\Delta_1\) if it is both \(\Sigma_1\) and~\(\Pi_1\).
+\end{itemize}
+More generally, \(\varphi\)~is \(\Sigma_{n+1}\) if there is a \(\Pi_n\)~formula \(\psi\) for which the second equivalence above holds, and dually for~\(\Pi_{n+1}\); \(\varphi\)~is \(\Delta_{n+1}\) if it is both \(\Sigma_{n+1}\) and~\(\Pi_{n+1}\).
+\end{defn}
+
+\noindent It can be shown that inserting bounded quantifiers into a formula does not change its complexity.
+
+\begin{defn}
+Let \(\varphi(x_1,\ldots,x_k)\) be an \(\L_{\PA}\)-formula. The set \emph{defined} by~\(\varphi\) in~\(\A\) is
+\[\bigl\{\,\vec{x}\in\N^k\mid\A\models\varphi[\vec{x}]\,\bigr\}\]
+If \(\varphi\)~is \(\Sigma_n\), then the set is \emph{\(\Sigma_n\)-definable}, and dually if \(\varphi\)~is \(\Pi_n\) or~\(\Delta_n\). These definitions are extended to relations, and to functions via their graphs.
+\end{defn}
+
+\noindent It is clear that a set (or relation or function) is \(\Delta_n\)-definable if and only if it is both \(\Sigma_n\)-definable and \(\Pi_n\)-definable. We leave the proof of the following to the reader:
+\begin{lem}
+The \(\Delta_0\)-definable sets and relations are primitive recursive.\footnote{The result is false for functions, as witnessed by the Ackermann function for example, and also the converse is false.}
+\end{lem}
+
+\noindent These complexity definitions align with our prior definitions:
+\begin{thm}
+For \(\Gamma=\Sigma,\Pi,\Delta\) and \(n\ge 1\), a set (or relation or function) is~\(\Gamma_n\) if and only if it is \(\Gamma_n\)-definable.
+\end{thm}
+\begin{proof}
+By Matiyasevich's Theorem and some other facts.
+\end{proof}
+\end{lecture}
+
+\begin{lecture}{March~18, 2024}
+As mentioned earlier, total functions are special:
+\begin{lem}
+A total function is~\(\Sigma_1\) if and only if it is~\(\Delta_1\).
+\end{lem}
+\begin{proof}
+If \(\varphi(\vec{x},y)\) is~\(\Sigma_1\) and defines the graph of~\(f\), then
+\[\psi(\vec{x},y)=\forall z\bigl(z\not\lequ y\limp\lnot\varphi(\vec{x},y)\bigr)\]
+is~\(\Pi_1\) and also defines the graph of~\(f\). The converse is trivial.
+\end{proof}
+
+\noindent To describe partial functions, we first introduce a coding of sequences which is easily seen to be \(\Delta_0\)-definable. (Recall that the prime coding we introduced earlier was only seen to be primitive recursive.)
+
+\begin{defn}
+The \emph{G\"odel \(\beta\) function} is the function \(\beta:\N^3\to\N^{<\N}\) defined by
+\[\beta(u,v,w)=\seq{a_0,\ldots,a_{w-1}}\]
+where for all \(i<w\), \(a_i\equiv u\mod((i+1)v+1)\).
+\end{defn}
+\noindent It is clear that the \(i\)-th component \(\beta(u,v,w)_i\)~is \(\Delta_0\)-definable as a term.
+\begin{lem}
+\(\beta\)~is surjective.
+\end{lem}
+\begin{proof}
+By the Chinese remainder theorem.
+\end{proof}
+
+\begin{thm}
+A function is recursive if and only if it is~\(\Sigma_1\).
+\end{thm}
+\begin{proof}
+For the forward direction, the proofs of \(\Sigma_1\)-definability of the basic functions and closure under composition are left to the reader. For closure under unbounded search, if \(f\)~is defined by search on~\(g\) and \(\varphi_g(\vec{x},y,z)\) is \(\Sigma_1\) and defines the graph of~\(g\), then
+\[\varphi_f(\vec{x},y)=\varphi_g(\vec{x},y,0)\land(\forall w<y)\exists v\bigl(v\not\lequ 0\land\varphi_g(\vec{x},w,v)\bigr)\]
+is also~\(\Sigma_1\) and defines the graph of~\(f\). For closure under primitive recursion, if \(f\)~is defined by primitive recursion from \(g\) and~\(h\) and \(\varphi_g(\vec{x},y)\) and \(\varphi_h(\vec{x},y,z,w)\) are~\(\Sigma_1\) and define the graphs of \(g\) and~\(h\), then
+\begin{align*}
+\varphi_f(\vec{x},y,z)&=\exists u\exists v\bigl(\\
+	&\qquad\varphi_g\bigl(\vec{x},\beta(u,v,y+1)_0\bigr)\land\\
+	&\qquad(\forall i<y)\varphi_h\bigl(\vec{x},i,\beta(u,v,y+1)_i,\beta(u,v,y+1)_{i+1}\bigr)\land\\
+	&\qquad\beta(u,v,y+1)_y\lequ z\,\bigr)
+\end{align*}
+is~\(\Sigma_1\) (since \(\beta\)~is \(\Delta_0\)-definable!) and defines the graph of~\(f\).
+
+Conversely if \(\varphi_f(\vec{x},y)\) is \(\Sigma_1\) and defines the graph of~\(f\), then we may assume
+\[\varphi_f(\vec{x},y)=\exists z\,\psi(\vec{x},y,z)\]
+where \(\psi\)~is \(\Delta_0\). Since \(\Delta_0\)-definable sets are primitive recursive, the characteristic function \(g(\vec{x},y,z)\) of the set defined by~\(\psi\) is primitive recursive. Now
+\[h(\vec{x})=\least s\bigl(g(\vec{x},\seq{s}_0,\seq{s}_1)=1\bigr)\]
+is recursive, where we are searching over recursively coded pairs, so
+\[f(\vec{x})=\seq{h(\vec{x})}_0\]
+is also recursive.
+\end{proof}
+
+\begin{cor}
+A total function is recursive if and only if it is~\(\Delta_1\). The recursive sets are the \(\Delta_1\)~sets. A total function is recursive if and only if its graph is recursive.
+\end{cor}
+
+\noindent Another important concept in computability theory is recursive enumerability:
+\begin{defn}
+A set \(A\subseteq\N^k\) is \emph{recursively enumerable} if it is the domain of a recursive function.
+\end{defn}
+
+\begin{lem}
+The following are equivalent for \(A\subseteq\N^k\):
+\begin{enumerate}
+\item[(a)] \(A\)~is recursively enumerable.
+\item[(b)] \(A\)~is the range of a recursive function (using coding for \(k>1\)).
+\item[(c)] \(A\)~is the range of a total recursive function (for \(A\ne\varnothing\), using coding for \(k>1\)).
+\item[(d)] \(A\)~is \(\Sigma_1\).
+\end{enumerate}
+\end{lem}
+\noindent We leave the proof to the reader.
+
+\begin{cor}
+A function is recursive if and only if its graph is recursively enumerable. A set is recursive if and only if both it and its complement are recursively enumerable.
+\end{cor}
+
+\noindent The \(\Sigma_1\)~formulas are important for another reason:
+\begin{thm:sigma1}
+If \(\varphi\)~is \(\Sigma_1\) and \(\A\models\varphi\), then \(\PA\proves\varphi\).
+\end{thm:sigma1}
+\begin{proof}
+If \(\A\models\varphi\), then since every model of~\(\PA\) is an end extension of~\(\A\), \(\PA\mplies\varphi\) and hence \(\PA\proves\varphi\) by completeness.
+\end{proof}
+\noindent In fact \(\PA\)~\emph{proves} its own \(\Sigma_1\)-completeness: if \(\varphi\)~is \(\Sigma_1\), then \(\PA\proves\varphi\limp\Prov_{\PA}(\gnum{\varphi})\), where \(\Prov_{\PA}(\gnum{\varphi})\)~is a sentence in~\(\L_{\PA}\) saying ``\(\PA\)~proves \(\varphi\)''.\footnote{See~\cite{boolos} for details.}
+\end{lecture}
+
+\begin{lecture}{March~25, 2024}
+We now begin our attack on the incompleteness theorems.
+
+Recall earlier we defined a \(\Delta_0\)~formula \(\Seq(x)\) in~\(\L_{\PA}\) which says that \(x\)~codes a finite sequence of natural numbers. If we code the primitive symbols of~\(\L_{\PA}\) as natural numbers, we can code terms and formulas as finite sequences of natural numbers, and we can then use~\(\Seq(x)\) to express that \(x\)~is a term or a formula:
+\begin{lem}
+In~\(\L_{\PA}\):
+\begin{enumerate}
+\item[(a)] There is a \(\Delta_0\)~formula \(\Term(x)\) which says ``\(x\)~codes a term''.
+\item[(b)] There is a \(\Delta_0\)~formula \(\Form(x)\) which says ``\(x\)~codes a formula''.
+\end{enumerate}
+\end{lem}
+\noindent We omit the details of this lemma.
+
+\begin{defn}
+For an \(\L_{\PA}\)-formula \(\varphi\), we let \(\gnum{\varphi}\) denote the natural number coding~\(\varphi\), which is called the \emph{G\"odel number} of~\(\varphi\). We also write \(\varphi_n\) for the formula coded by~\(n\), if \(n\)~codes a formula.
+\end{defn}
+\noindent From the definitions we have \(\varphi_{\gnum{\varphi}}=\varphi\), and \(\gnum{\varphi_n}=n\) if \(n\)~codes a formula. In the context of formulas, we may also use~\(\gnum{\varphi}\) to denote the \emph{numeral} corresponding to the number~\(\gnum{\varphi}\), for example when writing the sentence~\(\Form(\gnum{\varphi})\). We may even just write~\(\Form(\varphi)\).
+
+\begin{defn}
+An \(\L_{\PA}\)-theory \(T\) is \emph{recursive} if
+\[\gnum{T}=\bigl\{\,\gnum{\varphi}\mid\varphi\in T\,\bigr\}\]
+is recursive.
+\end{defn}
+\noindent Again we may just write~\(T\) instead of~\(\gnum{T}\).
+
+We can also code finite sequences of formulas as natural numbers to obtain:
+\begin{lem}
+In~\(\L_{\PA}\), let \(T\supseteq\PA\) be a recursive theory.
+\begin{enumerate}
+\item[(a)] There is a \(\Delta_1\)~formula \(\Prov_T(x,y)\) such that \(\A\models\Prov_T[m,n]\) if and only if \(n\)~codes a formula and \(m\)~codes a proof \(T\proves\varphi_n\).
+\item[(b)] There is a \(\Sigma_1\)~formula \(\Prov_T(y)\) such that \(\A\models\Prov_T[n]\) if and only if \(n\)~codes a formula and \(T\proves\varphi_n\).
+\end{enumerate}
+\end{lem}
+\begin{proof}
+For~(a), we omit the tedious details, but we note that this relies on the facts that recursive sets are~\(\Delta_1\) and our logical axioms are~\(\Delta_1\). The only difficult case for the logical axioms is the tautologies (those verifiable by truth table), for which we must define a \(\Delta_1\)~formula expressing that all truth functions on propositional subformulas of a formula assign truth to the formula.
+
+For~(b), we simply define
+\[\Prov_T(y)=\exists x\Prov_T(x,y)\]
+which is~\(\Sigma_1\) since \(\Prov_T(x,y)\)~is \(\Delta_1\subseteq\Sigma_1\).
+\end{proof}
+\end{lecture}
+
+\begin{lecture}{March~27, 2024}
+We can now diagonalize:
+\begin{lem}
+In~\(\L_{\PA}\), let \(T\supseteq\PA\) be a recursive theory. There is a sentence~\(\sigma\) which says ``\(T\)~does not prove me'', in the sense that
+\[\A\models\sigma\quad\iff\quad T\not\proves\sigma\]
+\end{lem}
+\begin{proof}
+There is a formula~\(\varphi(x,y)\) such that
+\[\A\models\varphi[m,n]\quad\iff\quad n\text{ codes a formula and }T\proves\varphi_n(m)\]
+where \(\varphi_n(m)\)~is the result of syntactically substituting the numeral for~\(m\) in~\(\varphi_n(x)\). The definition of~\(\varphi\) uses \(\Prov_T(y)\) and a formula describing syntactic substitution, which is a recursive operation. Let \(\psi(x)=\varphi(x,x)\), \(e=\gnum{\lnot\psi(x)}\), and \(\sigma=\varphi_e(e)\). Then
+\[\sigma=\varphi_e(e)=\lnot\psi(e)=\lnot\varphi(e,e)\]
+so \(\A\models\sigma\) if and only if \(T\not\proves\sigma\). 
+\end{proof}
+\noindent The sentence~\(\sigma\) in this lemma is called the \emph{G\"odel sentence} for~\(T\). Intuitively, we can think of~\(\sigma\) as an ``infinite sentence''
+\[\sigma=\lnot\Prov_T(\lnot\Prov_T(\lnot\Prov_T(\cdots)))\]
+
+\begin{lem}
+In the previous lemma, if \(\A\models T\) then \(\A\models\sigma\).
+\end{lem}
+\begin{proof}
+If \(\A\models T\) but \(\A\not\models\sigma\), then by the lemma \(T\proves\sigma\), so \(T\mplies\sigma\) by soundness and hence \(\A\models\sigma\), which is a contradiction.
+\end{proof}
+
+\noindent We finally obtain:
+
+\begin{thm:incompleteness1}
+There is an \(\L_{\PA}\)-sentence \(\sigma\) such that \(\PA\not\proves\sigma\) but \(\A\models\sigma\).\qed
+\end{thm:incompleteness1}
+\noindent More generally, no consistent recursive extension of~\(\PA\) is complete.
+\end{lecture}
+
+\begin{lecture}{April~1, 2024}
+There is a more general diagonalization lemma:
+\begin{lem:diagonal}
+In~\(\L_{\PA}\), for any formula~\(\varphi(x)\) there is a sentence~\(\sigma\) which says ``I have property~\(\varphi\)'' in that
+\[\PA\proves\sigma\liff\varphi(\gnum{\sigma})\]
+\end{lem:diagonal}
+\noindent The proof is similar to that of the lemma above and we omit it. This lemma has important consequences, for example:
+
+\begin{thm:tarski}
+There is no \(\L_{\PA}\)-formula \(\tau(x)\) such that
+\[\A\models\tau[n]\quad\iff\quad n\text{ codes a sentence and }\A\models\varphi_n\]
+In other words, arithmetic truth is not arithmetically definable.
+\end{thm:tarski}
+\begin{proof}
+By the diagonal lemma with \(\varphi=\lnot\tau\).
+\end{proof}
+
+\begin{defn}
+For a recursive \(\L_{\PA}\)-theory \(T\supseteq\PA\), let
+\[\Con(T)=\lnot\Prov_T(\gnum{0\lequ 1})\]
+\end{defn}
+
+\noindent Intuitively \(\Con(T)\)~says ``\(T\)~is consistent''. If \(\sigma\)~is the G\"odel sentence for~\(T\), then \(\Con(T)\limp\sigma\) says ``If \(T\)~is consistent, then \(T\)~does not prove~\(\sigma\)'', which is the first incompleteness theorem. By formalizing the proof of this theorem within~\(\PA\), we obtain the second incompleteness theorem:
+\begin{thm:incompleteness2}
+For any consistent, recursive \(\L_{\PA}\)-theory \(T\supseteq\PA\),
+\[T\not\proves\Con(T)\]
+\end{thm:incompleteness2}
+\begin{proof}
+Let \(\sigma\)~be the G\"odel sentence for~\(T\). We claim that \(\PA\proves\Con(T)\limp\sigma\), so if \(T\proves\Con(T)\) then \(T\proves\sigma\), which is false.
+
+Since \(\PA\)~proves its own \(\Sigma_1\)-completeness, if \(\alpha\)~is \(\Sigma_1\) then \(\PA\proves\alpha\limp\Prov_T(\gnum{\alpha})\). Taking \(\alpha=\Prov_T(\gnum{\sigma})\), we obtain
+\[\PA\proves\Prov_T(\gnum{\sigma})\limp\Prov_T(\gnum{\Prov_T(\gnum{\sigma})})\]
+But \(\PA\proves\Prov_T(\gnum{\sigma})\liff\lnot\sigma\), so
+\[\PA\proves\lnot\sigma\limp\Prov_T(\gnum{\lnot\sigma})\]
+Therefore
+\[\PA\proves\lnot\sigma\limp\Prov_T(\gnum{\sigma\land\lnot\sigma})\]
+Since \(\sigma\land\lnot\sigma\) is a contradiction, \(\PA\proves\lnot\sigma\limp\lnot\Con(T)\) and \(\PA\proves\Con(T)\limp\sigma\) as claimed.
+\end{proof}
+\end{lecture}
+
+\begin{lecture}{April~3, 2024}
+We now go deeper into recursion theory, starting with the observation that we can recursively enumerate the (partial) recursive functions:
+\begin{thm:universal}
+There is a recursive function \(\Phi:\N^2\pto\N\) such that if \(f:\N\pto\N\) is recursive, there is \(e\in\N\) with
+\[f(x)=\Phi(e,x)\]
+for all \(x\in\N\).
+\end{thm:universal}
+\begin{proof}
+The program for~\(\Phi\) decodes~\(e\) to a program~\(P\) and runs~\(P\) on input~\(x\).
+\end{proof}
+
+\noindent In the following we write \(\varphi_e=\Phi(e,-)\) and \(W_e=\dom\varphi_e\), and we also write~\(P_e\) for the program coded by~\(e\) which computes~\(\varphi_e\).
+
+\begin{defn}
+The \emph{Kleene \(T\)-predicate} is
+\[T=\bigl\{\,(e,x,s)\mid P_e\text{ halts on input }x\text{ by step }s\,\bigr\}\]
+\end{defn}
+
+\begin{lem}
+\(T\)~is primitive recursive.
+\end{lem}
+\noindent We omit the proof, which shows that we can primitive recursively simulate the steps of a program. We can also determine the output if the program halts by a given step.
+
+\begin{thm:parameter}
+For any recursive function~\(f(x,y)\), there is a total recursive function~\(g(x)\) such that
+\[\varphi_{g(x)}(y)=f(x,y)\]
+for all~\(x,y\).
+\end{thm:parameter}
+\begin{proof}
+The program for~\(g\), when run on input~\(x\), outputs the code for a program which, on input~\(y\), runs the program for~\(f\) on inputs \(x\) and~\(y\).
+\end{proof}
+\noindent This result shows that we can total recursively ``partially apply'' a recursive function by fixing one or more of its inputs.
+
+\begin{defn}
+The \emph{halting sets} are
+\begin{align*}
+H&=\bigl\{\,(e,x)\mid\varphi_e(x)\defined\,\bigr\}\\
+K&=\bigl\{\,e\mid\varphi_e(e)\defined\,\bigr\}
+\end{align*}
+\end{defn}
+
+\begin{lem}
+The halting sets are recursively enumerable but not recursive.
+\end{lem}
+\begin{proof}
+The sets are recursively enumerable since Kleene's \(T\)-predicate is recursive. It is sufficient to prove that \(K\)~is not recursive. If it were, then the function
+\[f(x)=\begin{cases}
+\undefined&\text{if }x\in K\\
+0&\text{if }x\not\in K
+\end{cases}\]
+is recursive, say \(f=\varphi_e\). But then
+\[e\in K\quad\iff\quad\varphi_e(e)\defined\quad\iff\quad e\not\in K\]
+which is a contradiction.
+\end{proof}
+\begin{cor}
+The complements of the halting sets are not recursively enumerable.
+\end{cor}
+
+\begin{defn}
+\begin{align*}
+\Tot&=\bigl\{\,e\mid\varphi_e\text{ is total}\,\bigr\}\\
+\Fin&=\bigl\{\,e\mid W_e\text{ is finite}\,\bigr\}
+\end{align*}
+\end{defn}
+
+\begin{lem}
+\(\Tot\)~is not recursive.
+\end{lem}
+\begin{proof}
+If \(\chi_{\Tot}\)~is recursive, then so is
+\[f(x)=\begin{cases}
+\varphi_x(x)+1&\text{if }\chi_{\Tot}(x)=1\\
+0&\text{otherwise}
+\end{cases}\]
+But \(f\)~is total, so if \(f=\varphi_e\) then \(f(e)=f(e)+1\), which is a contradiction.
+\end{proof}
+
+\noindent The concept of reducibility allows us to compare complexity of sets:
+\begin{defn}
+For sets \(A\subseteq\N^k\) and \(B\subseteq\N^m\), we say that \(A\)~is \emph{many-one reducible} to~\(B\), written \(A\le_m B\), if there is a total recursive function\footnote{Coding is implicitly used for values.} \(f:\N^k\to\N^m\) such that
+\[\vec{x}\in A\quad\iff\quad f(\vec{x})\in B\]
+\end{defn}
+\noindent It is clear that \(\le_m\)~is reflexive and transitive (i.e. a preorder).
+
+\begin{example}
+\(K\le_m H\) and \(H\le_m K\).
+\end{example}
+\begin{proof}
+Clearly \(x\mapsto(x,x)\) witnesses \(K\le_m H\). Conversely, by the universal machine and parameter theorems there is a total recursive function~\(g\) such that
+\[\varphi_{g(e,x)}(y)=\varphi_e(x)\]
+for all \(e,x,y\), which witnesses \(H\le_m K\).
+\end{proof}
+
+\begin{lem}
+If \(A\le_m B\) and \(B\)~is recursively enumerable or recursive, then so is~\(A\).
+\end{lem}
+\begin{proof}
+If \(\varphi_B(\vec{y})\)~is \(\Sigma_1\) and defines~\(B\), then
+\[\varphi_A(\vec{x})=\exists\vec{y}\bigl(\,\vec{y}\lequ f(\vec{x})\land\varphi_B(\vec{y})\,\bigr)\]
+is also~\(\Sigma_1\) and defines~\(A\). If \(B\)~is \(\Delta_1\), then both it and its complement are~\(\Sigma_1\), so the same is true of~\(A\) and \(A\)~is \(\Delta_1\).
+\end{proof}
+
+\begin{example}
+\(K\le_m\Tot\) and \(\N\setminus K\le_m\Tot\), so \(\Tot\)~is not recursively enumerable. This can be seen using the parameter theorem and the Kleene \(T\)-predicate.
+\end{example}
+
+\begin{lem}
+If \(A\)~is recursively enumerable, then \(A\le_m H\) and \(A\le_m K\).
+\end{lem}
+\begin{proof}
+If \(A=W_e\), then \(x\mapsto(e,x)\) witnesses \(A\le_m H\), and \(A\le_m K\) follows from \(H\le_m K\) by transitivity.
+\end{proof}
+
+\noindent We have seen that the halting sets are~\(\Sigma_1\), so their complements are~\(\Pi_1\), but they are not~\(\Delta_1\). We have also seen that \(\Tot\)~is not~\(\Sigma_1\). We will see that \(\Tot\)~is \(\Pi_2\).
+
+\begin{defn}
+For \(\Gamma=\Sigma_n,\Pi_n\), a set~\(A\) is \emph{\(\Gamma\)-complete} if it is~\(\Gamma\) and for every set~\(B\) which is~\(\Gamma\), \(B\le_m A\).
+\end{defn}
+
+\begin{example}
+\(H,K\)~are \(\Sigma_1\)-complete.
+\end{example}
+
+\begin{example}
+\(\Tot\)~is \(\Pi_2\)-complete.
+\end{example}
+\begin{proof}
+First, \(\Tot\)~is \(\Pi_2\) since
+\[e\in\Tot\quad\iff\quad\forall x\exists s\,T(e,x,s)\]
+where \(T\)~is Kleene's \(T\)-predicate. If \(B\)~is \(\Pi_2\), there is \(R\)~in \(\Delta_1\) such that
+\[x\in B\quad\iff\quad \forall y\exists z R(x,y,z)\]
+By the parameter theorem, there is a total recursive function~\(g\) such that
+\[\varphi_{g(x)}(y)=\begin{cases}
+1&\text{if }\exists z R(x,y,z)\\
+\undefined&\text{otherwise}
+\end{cases}\]
+Then
+\[x\in B\quad\iff\quad g(x)\in\Tot\]
+so \(B\le_m\Tot\).
+\end{proof}
+
+\noindent We leave the proof of the following to the reader:
+\begin{example}
+\(\Fin\)~is \(\Sigma_2\)-complete.
+\end{example}
+\end{lecture}
+
+\begin{lecture}{April~15, 2024}
+\begin{defn}
+For \(\Gamma=\Sigma_n,\Pi_n\), a set \(U\subseteq\N^2\) is \emph{\(\Gamma\)-universal} if \(U\)~is \(\Gamma\) and for all \(A\subseteq\N\) if \(A\)~is \(\Gamma\) then there is \(e\in\N\) with
+\[A=U_e=\bigl\{\,x\mid(e,x)\in U\,\bigr\}\]
+\end{defn}
+
+\begin{example}
+\(H\)~is \(\Sigma_1\)-universal.
+\end{example}
+
+\noindent It is clear that a set is \(\Sigma_n\)-universal if and only if its complement is \(\Pi_n\)-universal.
+
+\begin{thm}
+For any~\(\Gamma\), there is a \(\Gamma\)-universal set.
+\end{thm}
+\begin{proof}
+By induction on the complexity of~\(\Gamma\).
+
+It is sufficient to prove the result for \(\Gamma=\Sigma_{n+1}\) assuming there is a \(\Pi_n\)-universal set~\(U\), by the above remarks. If \(A\)~is \(\Sigma_{n+1}\), then by definition there is~\(B\) in~\(\Pi_n\) such that
+\[A=\bigl\{\,x\mid\exists y(y,x)\in B\,\bigr\}\]
+Let \(\pi:\N^2\to\N\) be a recursive bijection. Then \(\pi(B)\)~is also~\(\Pi_n\), so \(\pi(B)=U_e\) for some~\(e\) and
+\[A=\bigl\{\,x\mid\exists y(e,\pi(y,x))\in U\,\bigr\}\]
+It follows that \(A=V_e\) where
+\[V=\bigl\{\,(z,x)\mid\exists y(z,\pi(y,x))\in U\,\bigr\}\]
+and \(V\)~is \(\Sigma_{n+1}\)-universal.
+\end{proof}
+
+\begin{lem}
+If a set is \(\Sigma_n\)-universal, then it is not~\(\Pi_n\). If a set is \(\Pi_n\)-universal, then it is not~\(\Sigma_n\).
+\end{lem}
+\begin{proof}
+Let \(U\)~be \(\Sigma_n\)-universal. If \(U\)~is also~\(\Pi_n\), then
+\[V=\bigl\{\,x\mid(x,x)\not\in U\,\bigr\}\]
+is~\(\Sigma_n\), so \(V=U_e\) for some~\(e\) and
+\[e\in V\quad\iff\quad(e,e)\in U\quad\iff\quad e\not\in V\]
+which is a contradiction. The other statement is dual.
+\end{proof}
+\noindent This result shows that the arithmetical hierarchy does not collapse.
+
+\begin{defn}
+A set \(X\subseteq\N\) is an \emph{index set} if
+\[\varphi_a=\varphi_b\quad\implies\quad\bigl(a\in X\iff b\in X\bigr)\]
+\end{defn}
+\noindent It is clear that the complement of an index set is also an index set. Importantly, nontrivial index sets are never recursive:
+
+\begin{thm:rice}
+If \(\varnothing\subset X\subset\N\) is a nonempty proper index set, then
+\[K\le_m X\quad\text{or}\quad\N\setminus K\le_m X\]
+In particular \(X\)~is not recursive.
+\end{thm:rice}
+\begin{proof}
+Choose~\(a\) with \(W_a=\varnothing\). If \(a\not\in X\), choose \(b\in X\). By the parameter theorem, there is a total recursive function~\(g\) with
+\[\varphi_{g(x)}(y)=\begin{cases}
+\varphi_b(y)&\text{if }x\in K\\
+\undefined&\text{otherwise}
+\end{cases}\]
+If \(x\in K\) then \(\varphi_{g(x)}=\varphi_b\) so \(g(x)\in X\), and if \(x\not\in K\) then \(\varphi_{g(x)}=\varphi_a\) so \(g(x)\not\in X\). Hence \(g\)~witnesses \(K\le_m X\). If \(a\in X\) then \(a\not\in\N\setminus X\), so by the argument just given \(K\le_m\N\setminus X\) and \(\N\setminus K\le_m X\).
+\end{proof}
+
+\noindent We know that even a primitive recursive function can be defined in terms of its own output values. A much more surprising fact is that a recursive function can also be defined in terms of its own program:
+
+\begin{thm:recursion}
+If \(f:\N\to\N\) is total recursive, then there is \(e\in\N\) with
+\[\varphi_e=\varphi_{f(e)}\]
+In particular \(W_e=W_{f(e)}\).
+\end{thm:recursion}
+\begin{proof}
+By the parameter theorem, there is a total recursive function~\(d\) with
+\[\varphi_{d(x)}(y)=\begin{cases}
+\varphi_{\varphi_x(x)}(y)&\text{if }\varphi_x(x)\defined\\
+\undefined&\text{otherwise}
+\end{cases}\]
+Choose~\(n\) with \(\varphi_n=fd\), which is total recursive, and let \(e=d(n)\). Then
+\[\varphi_e=\varphi_{d(n)}=\varphi_{\varphi_n(n)}=\varphi_{f(d(n))}=\varphi_{f(e)}\qedhere\]
+\end{proof}
+\noindent Note in general \(e\ne f(e)\), but \(e\)~is called a \emph{fixed point} of~\(f\).
+
+\begin{example}
+There is~\(e\) with \(W_e=\{e\}\).
+\end{example}
+\begin{proof}
+By the parameter theorem there is total recursive~\(g\) with \(W_{g(x)}=\{x\}\), and we can take~\(e\) to be a fixed point of~\(g\).
+\end{proof}
+
+\begin{cor}
+\(K\)~is not an index set.
+\end{cor}
+\begin{proof}
+For~\(e\) with \(W_e=\{e\}\), we have \(e\in K\). But we can add ``padding'' to the program~\(e\) to find \(a\ne e\) with \(\varphi_a=\varphi_e\), so \(a\not\in K\).
+\end{proof}
+
+\noindent We now take a look at some special types of recursively enumerable sets.
+
+\begin{defn}
+Recursively enumerable sets \(A,B\subseteq\N\) are \emph{recursively inseparable} if there is no recursive set \(C\subseteq\N\) with \(A\subseteq C\) and \(B\subseteq\N\setminus C\).
+\end{defn}
+
+\begin{lem}
+There are recursively inseparable sets.
+\end{lem}
+\begin{proof}
+Let
+\begin{align*}
+A&=\bigl\{\,e\mid\varphi_e(e)=0\,\bigr\}\\
+B&=\bigl\{\,e\mid\varphi_e(e)=1\,\bigr\}
+\end{align*}
+Clearly \(A,B\) are recursively enumerable. Suppose \(C\)~recursively separates \(A,B\) with \(A\subseteq C\) and \(B\subseteq\N\setminus C\), and let \(\varphi_e=\chi_C\). Then
+\[e\in C\quad\implies\quad\varphi_e(e)=1\quad\implies\quad e\in B\quad\implies\quad e\not\in C\]
+and
+\[e\not\in C\quad\implies\quad\varphi_e(e)=0\quad\implies\quad e\in A\quad\implies\quad e\in C\]
+which is a contradiction.
+\end{proof}
+
+\begin{defn}
+A recursively enumerable set \(C\subseteq\N\) is \emph{creative} if its complement~\(\N\setminus C\) is \emph{productive} in the sense that there is a total recursive function~\(f\) such that
+\[W_x\subseteq\N\setminus C\quad\implies\quad f(x)\in(\N\setminus C)\setminus W_x\]
+\end{defn}
+\noindent Intuitively, a creative set is a recursively enumerable set which recursively fails to be recursive.
+
+\begin{example}
+\(K\)~is creative, as witnessed by the identity function.
+\end{example}
+
+\noindent We leave the proofs of the following to the reader:
+
+\begin{lem}
+If \(A,B\) are recursively enumerable with \(A\le_m B\) and \(A\)~is creative, then \(B\)~is creative.
+\end{lem}
+
+\begin{cor}
+If \(B\)~is \(\Sigma_1\)-complete, then \(B\)~is creative.
+\end{cor}
+\end{lecture}
+
+% NOTE: proofs omitted in remaining lectures
+\begin{lecture}{April~17, 2024}
+In the remaining few lectures, we survey some additional topics and open questions, and we omit proofs. We start with some other hierarchies.
+
+\begin{defn}
+The \emph{Baire space} is \(\NN=\N^{\N}\) equipped with the topology given by the basic open sets
+\[O_s=\bigl\{\,x\in\NN\mid s\subseqeq x\,\bigr\}\]
+for \(s\in\N^{<\N}\), where \(\subseqeq\)~denotes the subsequence relation.
+\end{defn}
+
+\begin{defn}
+Let \(A\subseteq\NN\).
+\begin{itemize}
+\item \(A\)~is \(\Sigma^1_1\) if there is recursive \(R\subseteq\bigunion_n\N^n\times\N^n\) with
+\[x\in A\quad\iff\quad\bigl(\exists y\in\NN\bigr)\bigl(\forall n\in\N\bigr)\bigl[(x|_n,y|_n)\in R\bigr]\]
+\item \(A\)~is \(\Pi^1_1\) if \(\NN\setminus A\)~is \(\Sigma^1_1\).
+\end{itemize}
+The classes \(\Sigma^1_{n+1}\) and~\(\Pi^1_{n+1}\) are defined recursively.
+\end{defn}
+
+\begin{defn}
+The \emph{Borel algebra}~\(\B\) is the smallest \(\sigma\)-algebra containing the open sets in~\(\R\). The \emph{Borel hierarchy} consists of:
+\begin{itemize}
+\item \(\BSigma^0_1=\) open sets
+\item \(\BPi^0_1=\) complements of sets in~\(\BSigma^0_1\) (closed sets)
+\item \(\BSigma^0_{n+1}=\) countable unions of sets in~\(\BPi^0_n\)
+\item \(\BPi^0_{n+1}=\) complements of sets in~\(\BSigma^0_{n+1}\)
+\end{itemize}
+These definitions can be extended to \(\BSigma^0_{\alpha},\BPi^0_{\alpha}\) for ordinals \(\alpha<\omega_1\).
+\end{defn}
+
+\noindent It turns out that
+\[\B=\bigunion_{\alpha<\omega_1}\BSigma^0_{\alpha}=\bigunion_{\alpha<\omega_1}\BPi^0_{\alpha}\]
+
+\begin{defn}
+Let \(A\subseteq\R\).
+\begin{itemize}
+\item \(A\)~is \(\BSigma^1_1\), and called \emph{analytic}, if it is the projection of a Borel set \(B\subseteq\R^2\):
+\[A=\bigl\{\,x\mid\exists y(y,x)\in B\,\bigr\}\]
+\item \(A\)~is \(\BPi^1_1\), and called \emph{coanalytic}, if \(\R\setminus A\) is analytic.
+\item \(\BDelta^1_1=\BSigma^1_1\sect\BPi^1_1\)
+\end{itemize}
+\end{defn}
+
+\noindent These boldface hierarchies can be defined for any Polish space in place of~\(\R\).
+
+\begin{lem}
+For \(A\subseteq\R\), the following are equivalent:
+\begin{enumerate}
+\item[(a)] \(A\)~is analytic.
+\item[(b)] \(A\)~is the continuous image of~\(\NN\).
+\item[(c)] \(A\)~is the continuous image of a Borel set.
+\item[(d)] \(A\)~is the continuous image of a closed set.
+\end{enumerate}
+\end{lem}
+
+\begin{thm}
+\(\B=\BDelta^1_1\).
+\end{thm}
+\noindent The proof of this theorem uses Borel separation for analytic sets:
+\begin{lem}
+If \(A,B\) are disjoint \(\BSigma^1_1\)~sets, then there is a Borel set~\(C\) with \(A\subseteq C\) and \(B\subseteq\R\setminus C\).
+\end{lem}
+
+\begin{defn}
+Let \(X\)~be a Polish space. An equivalence relation~\(E\) on~\(X\) is \emph{Borel} if it is a Borel subset of~\(X^2\) under the product topology. Moreover:
+\begin{itemize}
+\item \(E\)~is \emph{finite} if its equivalence classes are finite.
+\item \(E\)~is \emph{countable} if its equivalence classes are countable.
+\item \(E\)~is \emph{hyperfinite} if \(E=\bigunion_n E_n\) where the~\(E_n\) are increasing and finite Borel.
+\item \(E\)~is \emph{hyperhyperfinite} if \(E=\bigunion_n E_n\) where the~\(E_n\) are increasing and hyperfinite Borel.
+\end{itemize}
+\end{defn}
+
+\begin{example}
+Let \(\Gamma\)~be a countable group acting on a set~\(X\) and define~\(E_{\Gamma}\) by
+\[x\mathrel{E_{\Gamma}}y\quad\iff\quad x\text{ and }y\text{ are in the same orbit}\]
+Then \(E_{\Gamma}\)~is countable.
+\end{example}
+
+\begin{example}
+Define~\(E_0\) on~\(2^{\N}\) by
+\[x\mathrel{E_0}y\quad\iff\quad x_n=y_n\text{ for all sufficiently large }n\]
+Then \(E_0\)~is countable, and \(E_0\)~is hyperfinite as witnessed by \(E_0=\bigunion_k F_k\) where
+\[x\mathrel{F_k}y\quad\iff\quad x_n=y_n\text{ for all }n\ge k\]
+We can define a similar (but slightly more complicated) equivalence relation on~\(\NN\) which is also hyperfinite.
+\end{example}
+
+\noindent Clearly hyperfiniteness implies hyperhyperfiniteness.
+
+\begin{quest}
+Does hyperhyperfiniteness imply hyperfiniteness?
+\end{quest}
+\noindent This question is open!
+\end{lecture}
+
+\begin{lecture}{April~22, 2024}
+We now look at set theory. Recall some basic facts:
+\begin{thm}[Cantor]
+For any cardinal~\(\kappa\), \(2^{\kappa}>\kappa\).
+\end{thm}
+
+\begin{thm}[K\"onig]
+For any infinite cardinal~\(\kappa\), \(2^{\cf\kappa}>\kappa\).
+\end{thm}
+\noindent Here the \emph{cofinality}~\(\cf\kappa\) of~\(\kappa\) is the smallest number of cardinals less than~\(\kappa\) which sum to~\(\kappa\). For example \(\cf\aleph_0=\aleph_0\), \(\cf\aleph_1=\aleph_1\), and \(\cf\kappa^+=\kappa^+\), but \(\cf\aleph_{\omega}=\aleph_0\) since
+\[\aleph_{\omega}=\aleph_0+\aleph_1+\cdots=\sum_{n\in\omega}\aleph_n\]
+It follows that \(2^{\aleph_0}>\aleph_{\omega}\).
+
+An infinite cardinal~\(\kappa\) is \emph{regular} if \(\cf\kappa=\kappa\) and \emph{singular} if \(\cf\kappa<\kappa\). For example \(\aleph_0\)~is regular but \(\aleph_{\omega}\)~is singular. Also \(\kappa\)~is a \emph{limit} cardinal if \(\lambda^+<\kappa\) for all \(\lambda<\kappa\), and a \emph{strong limit} cardinal if \(2^{\lambda}<\kappa\) for all \(\lambda<\kappa\). Finally \(\kappa\)~is \emph{(strongly) inaccessible} if \(\kappa>\aleph_0\) and \(\kappa\)~is regular strong limit. Intuitively, an inaccessible cardinal is like an uncountable version of~\(\aleph_0\).
+
+\begin{hyp:ch}
+Every uncountable subset of~\(\R\) has the same size as~\(\R\). In other words, \(2^{\aleph_0}=\aleph_1\).
+\end{hyp:ch}
+
+\noindent \(\CH\)~holds for the Borel sets, and for the analytic sets.
+
+\begin{thm}[G\"odel, Cohen]
+\(\CH\)~is independent of~\(\ZFC\).
+\end{thm}
+\noindent G\"odel defined the constructible universe~\(L\) to show \(\Con(\ZFC+\CH)\). Cohen later developed forcing and showed that \(\Con(\ZFC+2^{\aleph_0}>\aleph_{\alpha})\) for all ordinals~\(\alpha\). K\"onig gives the only \(\ZFC\) constraint on~\(\CH\):
+
+\begin{cor}
+\(\cf(2^{\aleph_0})>\aleph_0\).
+\end{cor}
+
+\noindent More generally we have:
+\begin{hyp:gch}
+For any infinite cardinal~\(\kappa\), \(2^{\kappa}=\kappa^+\).
+\end{hyp:gch}
+
+\noindent \(\GCH\)~is also independent of~\(\ZFC\). As above, \(\cf 2^{\kappa}>\kappa\), and:
+
+\begin{thm}[Easton]
+If \(\kappa\)~is regular, K\"onig is the only \(\ZFC\)~constraint on~\(2^{\kappa}\): if \(F\)~is any increasing mapping of regular cardinals to cardinals satisfying \(\cf F(\kappa)>\kappa\) for all~\(\kappa\), then
+\[\Con(\ZFC+2^{\kappa}=F(\kappa)\text{ for all }\kappa)\]
+\end{thm}
+
+\noindent For singular~\(\kappa\), there are more constraints. For example if \(2^{\aleph_n}=\aleph_{n+1}\) for all \(n\in\omega\), then \(2^{\aleph_{\omega}}=\aleph_{\omega+1}\). Also:
+
+\begin{thm}[Shelah]
+If \(\aleph_{\omega}\)~is strong limit, then \(2^{\aleph_{\omega}}<\aleph_{\omega_4}\) (not a typo!).
+\end{thm}
+
+\begin{quest}
+If \(\aleph_{\omega}\)~is strong limit, is \(2^{\aleph_{\omega}}<\aleph_{\omega_1}\)?
+\end{quest}
+\noindent This question is open!
+
+The singular cardinal problem asks for all constraints for singular cardinals.
+\begin{hyp:sch}
+For any singular strong limit~\(\kappa\), \(2^{\kappa}=\kappa^+\).
+\end{hyp:sch}
+
+\begin{thm}[Magidor]
+\(\Con(\ZFC+2^{\aleph_{\omega}}=\aleph_{\omega+2})\).
+\end{thm}
+
+\begin{thm}[Silver]
+\(\SCH\)~cannot fail for the first time at a singular cardinal~\(\kappa\) with \(\cf\kappa>\aleph_0\).
+\end{thm}
+
+\noindent Recall the \emph{cumulative hierarchy} of sets:
+\begin{align*}
+V_0&=\varnothing&&\\
+V_{\alpha+1}&=\P(V_{\alpha})&&\alpha\text{ ordinal}\\
+V_{\lambda}&=\bigunion_{\alpha<\lambda}V_{\alpha}&&\lambda\text{ limit ordinal}\\
+V&=\bigunion_{\alpha}V_{\alpha}
+\end{align*}
+
+\begin{thm}
+If \(\kappa\)~is inaccessible, then \(V_{\kappa}\models\ZFC\).
+\end{thm}
+\noindent It follows from this result and the second incompleteness theorem for~\(\ZFC\) that \(\ZFC\)~does not prove the existence of inaccessible cardinals. In fact
+\[\Con(\ZFC)\not\mplies\Con(\ZFC+\exists\,\kappa\text{ inaccessible})\]
+\end{lecture}
+
+\begin{lecture}{April~24, 2024}
+We continue with large cardinals. Informally, a cardinal is ``large'' if it is uncountable and possesses strong reflection and compactness properties:
+\begin{itemize}
+\item \emph{Reflection:} if something holds at~\(\kappa\), then it holds below~\(\kappa\).
+\item \emph{Compactness:} if something holds below~\(\kappa\), then it holds at~\(\kappa\).
+\end{itemize}
+There are many types of large cardinals, including:
+
+\begin{defn}
+An infinite cardinal~\(\kappa\) is \emph{measurable} if there is a free ultrafilter~\(\U\) on~\(\kappa\) such that
+\begin{itemize}
+\item \(\U\)~is \emph{\(\kappa\)-complete} (closed under \(<\kappa\)-size intersections)
+\item \(\U\)~is \emph{normal}: given \(\seq{A_i\mid i<\kappa}\) with \(A_i\in\U\),
+\[\diag_{i<\kappa}A_i=\bigl\{\,\alpha<\kappa\mid\alpha\in\bigsect_{i<\alpha}A_i\,\bigr\}\in\U\]
+\end{itemize}
+Such \(\U\)~is called a \emph{normal measure}. The subsets in~\(\U\) have \emph{measure~1}, while the others have \emph{measure~0}.
+\end{defn}
+
+\noindent An equivalent definition is:
+\begin{defn}
+An infinite cardinal~\(\kappa\) is \emph{measurable} if there is an elementary embedding \(j:V\to M\), where \(M\)~is a class model of~\(\ZFC\), with \(\crit j=\kappa\) (\(j(\alpha)=\alpha\) for all \(\alpha<\kappa\) but \(j(\kappa)>\kappa\)) and \(M^{\kappa}\subseteq M\).
+\end{defn}
+\noindent Intuitively \(M\)~agrees with~\(V\) up to~\(V_{\kappa}\) but then becomes delusional. More precisely:
+
+\begin{lem}\
+\begin{enumerate}
+\item[(a)] If \(\alpha\)~is an ordinal, then \(j(\alpha)\)~is an ordinal (absoluteness).
+\item[(b)] If \(\kappa\)~is a cardinal, then in general \(j(\kappa)\)~is not a cardinal but
+\[M\models j(\kappa)\text{ is a cardinal}\]
+\item[(c)] If \(\tau\le\kappa\), then
+\[\tau\text{ is a cardinal}\quad\iff\quad M\models j(\tau)\text{ is a cardinal}\]
+\item[(d)] \(\kappa^+=(\kappa^+)^M\)
+\end{enumerate}
+\end{lem}
+
+\begin{lem}
+If \(\kappa\)~is measurable, then \(\kappa\)~is inaccessible.
+\end{lem}
+
+\begin{lem}
+If \(\kappa\)~is measurable, then \(\GCH_{<\kappa}\)~implies \(\GCH_{\kappa}\).
+\end{lem}
+
+\noindent We now look at tree properties. Recall that a partial ordering~\((T,<)\) is a \emph{tree} if the predecessors of each element are well-ordered, so we can meaningfully talk about the ordinal \emph{level} of an element and also the \emph{height} of the tree. We have:
+
+\begin{lem}[K\"onig]
+Every infinite, finitely branching tree has an infinite branch.
+\end{lem}
+
+\noindent This naturally leads to:
+
+\begin{quest}
+Does every tree of height~\(\aleph_1\) with levels of size~\(\aleph_0\) have a branch of size~\(\aleph_1\)?
+\end{quest}
+
+\noindent The answer is no! A counterexample is the Aronszajn tree.
+
+\begin{quest}
+Does every tree of height~\(\aleph_2\) with levels of size~\(\aleph_1\) have a branch of size~\(\aleph_2\)?
+\end{quest}
+
+\noindent The answer is independent of~\(\ZFC\)!
+
+\begin{defn}
+For an infinite cardinal~\(\kappa\), the \emph{tree property}~\(\TP(\kappa)\) is the property that every tree of height~\(\kappa\) with levels of size~\(<\kappa\) has a branch of size~\(\kappa\).
+\end{defn}
+\noindent So we have seen that \(\TP(\aleph_0)\)~holds, \(\TP(\aleph_1)\)~fails, and \(\TP(\aleph_2)\)~is independent.
+
+\begin{lem}
+If \(\kappa\)~is measurable, then \(\TP(\kappa)\)~holds.
+\end{lem}
+
+\begin{lem}
+\(\CH\)~implies \(\lnot\TP(\aleph_2)\).
+\end{lem}
+
+\begin{lem}
+Large cardinals imply \(\Con(\TP(\aleph_2))\).
+\end{lem}
+
+\begin{quest}[Woodin]
+If \(\aleph_{\omega}\)~is strong limit, does \(\TP(\aleph_{\omega+1})\) imply \(\SCH_{\aleph_{\omega}}\)?
+\end{quest}
+\noindent This question is open!
+\end{lecture}
+
+\begin{lecture}{April~29, 2024}
+We now look at forcing. The idea of forcing is to start with a model \(M\models\ZFC\) and build a bigger model~\(M[G]\) by adding certain ``conditions''~\(G\) from a partial ordering \(\PP=(\PP,\le)\in M\) with a ``stronger than'' relation and largest element~\(1_{\PP}\).
+
+\begin{defn}
+The set \(G\subseteq\PP\) is called a \emph{generic filter} on~\(\PP\) if it satisfies these conditions:
+\begin{itemize}
+\item If \(p\in G\) and \(p\le q\in\PP\), then \(q\in G\).
+\item If \(p,q\in G\), then there is \(r\in G\) with \(r\le p,q\).
+\item If \(D\in M\) and \(D\subseteq\PP\) is \emph{dense} (for all \(p\in\PP\) there is \(q\in D\) with \(q\le p\)), then \(G\sect D\ne\varnothing\).
+\end{itemize}
+\end{defn}
+
+\noindent The strategy is to start with a countable model \(M\models\ZFC\) and construct~\(M[G]\) so that \(M\subseteq M[G]\models\ZFC\) and \(G\in M[G]\setminus M\). In fact \(M[G]\)~will be smallest model with \(M\subseteq M[G]\) and \(G\in M[G]\).
+
+\begin{lem}
+There is such a~\(G\) with \(G\not\in M\).
+\end{lem}
+
+\begin{example}
+To add a single new real number to~\(M\), we take
+\[\PP=\Add(\omega,1)=\bigl\{\,f:\omega\pto\{0,1\}\mid\card{\dom f}<\aleph_0\,\bigr\}\]
+with \(f\le g\) if \(f\supseteq g\) and \(1_{\Add(\omega,1)}=\varnothing\). Intuitively the elements of~\(\Add(\omega,1)\) are finite approximations of real numbers. Then
+\[D=\bigl\{p\in\Add(\omega,1)\mid n\in\dom p\,\bigr\}\]
+is dense. If \(G\subseteq\Add(\omega,1)\) is a generic filter, then
+\[f^*=\bigunion G:\omega\to\{0,1\}\]
+is total in~\(M[G]\), so is a new real number in~\(M[G]\).
+\end{example}
+
+\begin{example}
+To add \(\aleph_2\)-many new real numbers to~\(M\), we take
+\[\Add(\omega,\omega_2)=\bigl\{\,f:\omega_2\times\omega\pto\{0,1\}\mid\card{\dom f}<\aleph_0\,\bigr\}\]
+If \(G\subseteq\Add(\omega,\omega_2)\) is a generic ultrafilter, then \(M[G]\models 2^{\aleph_0}\ge\aleph_2\) so \(M[G]\models\lnot\CH\).
+\end{example}
+
+\begin{example}
+Let \(\lambda\ge\aleph_1\) and
+\[\Col(\omega,\lambda)=\bigl\{\,f:\omega\pto\lambda\mid\card{\dom f}<\aleph_0\,\bigr\}\]
+with \(f\le g\) if \(f\supseteq g\) and \(1_{\Col{\omega,\lambda)}}=\varnothing\). If \(G\subseteq\Col(\omega,\lambda)\) is a generic ultrafilter over~\(V\), then
+\[f^*=\bigunion G:\omega\to\lambda\]
+is surjective in~\(V[G]\), so \(V[G]\models\card{\omega}=\card{\lambda}\). As an example for \(\lambda=\aleph_{17}\), \(V[G]\models\aleph_1=\aleph_{18}\). This is the \emph{Levy collapse}, which can also be generalized beyond~\(\omega\).
+\end{example}
+
+\begin{quest}
+Can there be models \(V\subseteq W\) of~\(\ZFC\) with \(\aleph_{\omega+1}^V=\aleph_2^W\)?
+\end{quest}
+\noindent This question is open!
+
+\begin{quest}
+Can there be models \(V\subseteq W\) of~\(\ZFC\) with
+\[V\models\kappa\text{ singular cardinal}\quad\text{and}\quad W\models\kappa\text{ not a cardinal, } \cf\card{\kappa}\ne\cf\kappa\]
+and \(\kappa^+\)~preserved?
+\end{quest}
+\noindent This question is open!
+
+\begin{thm}[Shelah]
+If \(V\subseteq W\) are models of~\(\ZFC\) and \(\kappa\)~is a regular cardinal with \(\kappa^+\)~preserved, then
+\[W\models\cf\card{\kappa}=\cf\kappa\]
+\end{thm}
+\end{lecture}
+
+\begin{thebibliography}{0}
+\bibitem{boolos} Boolos, G. \emph{The Logic of Provability.} 1993.
+\bibitem{cutland} Cutland, N. \emph{Computability.} 1980.
+\bibitem{ebbinghaus} Ebbinghaus, H.-D. et al. \emph{Mathematical Logic}, 3rd.~ed. 2021.
+\bibitem{enderton} Enderton, H. \emph{A Mathematical Introduction to Logic}, 2nd.~ed. 2001.
+\bibitem{hermes} Hermes, H. \textit{Enumerability, Decidability, Computability}, 2nd~ed. 1969.
+\bibitem{kossak} Kossak, R. \textit{Model Theory for Beginners.} 2021.
+\bibitem{marker} Marker, D. \textit{Metamathematics.} 2015.
+\bibitem{marker2} Marker, D. \textit{Model Theory: An Introduction.} 2002.
+\bibitem{rogers} Rogers, H. \textit{Theory of Recursive Functions and Effective Computability.} 1987.
+\bibitem{soare} Soare, R. \textit{Turing Computability.} 2016.
+\end{thebibliography}
+\end{document}
